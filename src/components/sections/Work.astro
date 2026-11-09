@@ -132,5 +132,14 @@ const projects = [
         </a>
       ))}
     </div>
+
+    <!-- The section that does the most convincing previously ended without a next step -->
+    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 reveal-on-scroll">
+      <p class="text-zinc-300" data-i18n="work.ctaText">{isEn ? 'Your company as the next reference?' : 'Dein Unternehmen als nächste Referenz?'}</p>
+      <a href="#contact" class="group btn btn-secondary text-sm w-full sm:w-auto">
+        <span data-i18n="work.cta">{isEn ? 'Discuss your project' : 'Projekt besprechen'}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+    </div>
   </div>
 </section>

@@ -4,6 +4,22 @@ interface Props {
 }
 const { lang = 'de' } = Astro.props;
 const isEn = lang === 'en';
+
+/* What happens after "send" - mirrors the first two steps of Process.astro so
+   the visitor knows the cost of clicking is one short reply, not a sales funnel. */
+const nextSteps = [
+  { key: 'reply', de: 'Antwort innerhalb von 24 Stunden', en: 'Reply within 24 hours' },
+  { key: 'call', de: 'Kostenloses 30-Minuten-Gespräch', en: 'Free 30-minute call' },
+  { key: 'quote', de: 'Festpreis-Angebot, erst dann geht es los', en: 'Fixed-price quote before anything starts' },
+];
+
+const budgets = [
+  { value: 'lt-1500', de: 'unter 1.500 €', en: 'under €1,500' },
+  { value: '1500-3000', de: '1.500 - 3.000 €', en: '€1,500 - 3,000' },
+  { value: '3000-6000', de: '3.000 - 6.000 €', en: '€3,000 - 6,000' },
+  { value: 'gt-6000', de: 'über 6.000 €', en: 'over €6,000' },
+  { value: 'open', de: 'Noch offen', en: 'Not sure yet' },
+];
 ---
 
 <section id="contact" class="section w-full relative overflow-hidden bg-[#050506]">
@@ -19,10 +35,21 @@ const isEn = lang === 'en';
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-500" data-i18n="contact.headingAccent">{isEn ? 'lasting' : 'Bleibendes'}</span>
           <span data-i18n="contact.headingSuffix">{isEn ? 'together.' : 'bauen.'}</span>
         </h2>
-        <p class="text-base sm:text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed" data-i18n="contact.subline">
+        <p class="text-base sm:text-lg text-zinc-400 mb-8 max-w-xl leading-relaxed" data-i18n="contact.subline">
           {isEn ? "Tell me briefly about your project - you'll usually get an honest assessment within 24 hours." : 'Erzähl mir kurz von deinem Projekt - du bekommst in der Regel innerhalb von 24 Stunden eine ehrliche Einschätzung.'}
         </p>
-        <p class="text-sm text-zinc-500 mb-8 flex items-center gap-2">
+
+        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 mb-4" data-i18n="contact.nextHeading">{isEn ? 'What happens next' : 'So geht es weiter'}</h3>
+        <ol class="space-y-3.5 mb-8">
+          {nextSteps.map((s, i) => (
+            <li class="flex items-center gap-3.5 text-zinc-300">
+              <span class="w-7 h-7 shrink-0 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold flex items-center justify-center">{i + 1}</span>
+              <span data-i18n={`contact.next.${s.key}`}>{isEn ? s.en : s.de}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="text-sm text-zinc-500 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
           <span data-i18n="contact.reassurance">{isEn ? 'Free and non-binding - no newsletters, no hold music.' : 'Unverbindlich und kostenlos - keine Newsletter, keine Warteschleife.'}</span>
         </p>
@@ -45,27 +72,99 @@ const isEn = lang === 'en';
         </div>
       </div>
 
-      <form id="contact-form" class="w-full space-y-3 sm:space-y-4 card contact-card p-6 sm:p-8" action="https://formspree.io/f/mzdakanj" method="POST">
-        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" style="position:absolute;left:-9999px;">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-          <input type="text" name="name" placeholder={isEn ? 'Name' : 'Name'} data-i18n-placeholder="contact.form.name" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500/50 transition-colors text-sm sm:text-base">
-          <input type="email" name="email" placeholder={isEn ? 'Email' : 'E-Mail'} data-i18n-placeholder="contact.form.email" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500/50 transition-colors text-sm sm:text-base">
-        </div>
-        <select id="contact-service" name="service" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-500/50 transition-colors text-sm sm:text-base appearance-none bg-[url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_1rem_center]">
-          <option value="" data-i18n="contact.form.serviceDefault">{isEn ? 'What do you need?' : 'Was brauchst du?'}</option>
-          <option value="web" data-i18n="services.web.title">{isEn ? 'Websites & Landing Pages' : 'Websites & Landing Pages'}</option>
-          <option value="content" data-i18n="services.content.title">{isEn ? 'Photo & Video' : 'Foto & Video'}</option>
-          <option value="drone" data-i18n="services.drone.title">{isEn ? 'Drone & Aerial' : 'Drohne & Aerial'}</option>
-          <option value="other" data-i18n="contact.form.serviceOther">{isEn ? 'Something else' : 'Etwas anderes'}</option>
-        </select>
-        <input type="text" name="subject" placeholder={isEn ? 'Subject' : 'Betreff'} data-i18n-placeholder="contact.form.subject" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500/50 transition-colors text-sm sm:text-base">
-        <textarea name="message" rows="4" placeholder={isEn ? 'Message' : 'Nachricht'} data-i18n-placeholder="contact.form.message" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500/50 transition-colors resize-none text-sm sm:text-base"></textarea>
-        <button type="submit" id="contact-submit" class="btn btn-primary w-full sm:w-fit text-sm sm:text-base disabled:opacity-60">
-          <span data-i18n="contact.form.submit">{isEn ? 'Send message' : 'Nachricht senden'}</span>
-        </button>
-        <p id="contact-status" class="hidden text-sm sm:text-base rounded-xl border px-4 py-3" role="status" aria-live="polite"></p>
-      </form>
+      <div class="card contact-card p-6 sm:p-8">
+        <form id="contact-form" class="w-full space-y-4" action="https://formspree.io/f/mzdakanj" method="POST" novalidate>
+          <!-- Formspree's own honeypot name: submissions with _gotcha filled are dropped.
+               The previous "company" name was just another field Formspree forwarded,
+               and browsers happily autofill a field called company. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
+          <input type="hidden" name="_subject" value={isEn ? 'New inquiry via tryoud.com' : 'Neue Anfrage über tryoud.com'} />
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cf-name" class="field-label"><span data-i18n="contact.form.name">{isEn ? 'Name' : 'Name'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
+              <input id="cf-name" type="text" name="name" autocomplete="name" required class="field" />
+            </div>
+            <div>
+              <label for="cf-email" class="field-label"><span data-i18n="contact.form.email">{isEn ? 'Email' : 'E-Mail'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
+              <input id="cf-email" type="email" name="email" autocomplete="email" required class="field" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cf-company" class="field-label"><span data-i18n="contact.form.company">{isEn ? 'Company' : 'Unternehmen'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
+              <input id="cf-company" type="text" name="company" autocomplete="organization" class="field" />
+            </div>
+            <div>
+              <label for="cf-phone" class="field-label"><span data-i18n="contact.form.phone">{isEn ? 'Phone for a callback' : 'Telefon für Rückruf'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
+              <input id="cf-phone" type="tel" name="phone" autocomplete="tel" class="field" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-service" class="field-label" data-i18n="contact.form.serviceLabel">{isEn ? 'What do you need?' : 'Was brauchst du?'}</label>
+              <select id="contact-service" name="service" class="field field-select">
+                <option value="" data-i18n="contact.form.serviceDefault">{isEn ? 'Please choose' : 'Bitte wählen'}</option>
+                <option value="web" data-i18n="services.web.title">{isEn ? 'Websites & Landing Pages' : 'Websites & Landing Pages'}</option>
+                <option value="content" data-i18n="services.content.title">{isEn ? 'Photo & Video' : 'Foto & Video'}</option>
+                <option value="drone" data-i18n="services.drone.title">{isEn ? 'Drone & Aerial' : 'Drohne & Aerial'}</option>
+                <option value="other" data-i18n="contact.form.serviceOther">{isEn ? 'Something else' : 'Etwas anderes'}</option>
+              </select>
+            </div>
+            <div>
+              <label for="cf-budget" class="field-label"><span data-i18n="contact.form.budget">{isEn ? 'Budget' : 'Budget'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
+              <select id="cf-budget" name="budget" class="field field-select">
+                <option value="" data-i18n="contact.form.budgetDefault">{isEn ? 'Please choose' : 'Bitte wählen'}</option>
+                {budgets.map(b => (
+                  <option value={b.value} data-i18n={`contact.form.budgets.${b.value}`}>{isEn ? b.en : b.de}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cf-message" class="field-label"><span data-i18n="contact.form.message">{isEn ? 'Message' : 'Nachricht'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="5"
+              required
+              class="field resize-y min-h-[8rem]"
+              placeholder={isEn ? 'What is it about? E.g. new website, relaunch, image film - a link to your current site helps.' : 'Worum geht es? Z. B. neue Website, Relaunch, Imagefilm - ein Link zur aktuellen Seite hilft.'}
+              data-i18n-placeholder="contact.form.messagePlaceholder"
+            ></textarea>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
+            <button type="submit" id="contact-submit" class="group btn btn-primary w-full sm:w-fit text-base disabled:opacity-60 disabled:cursor-wait">
+              <span data-i18n="contact.form.submit">{isEn ? 'Send inquiry' : 'Anfrage senden'}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+            <span class="text-xs text-zinc-500" data-i18n="contact.form.replyNote">{isEn ? 'Usually answered the same day.' : 'Meist noch am selben Tag beantwortet.'}</span>
+          </div>
+
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            <span data-i18n="contact.form.privacy">{isEn ? 'I only use your details to answer your inquiry. More in the' : 'Deine Angaben nutze ich nur, um deine Anfrage zu beantworten. Mehr dazu in der'}</span>
+            <a href="/privacy" class="underline underline-offset-2 hover:text-zinc-300" data-i18n="contact.form.privacyLink">{isEn ? 'privacy policy' : 'Datenschutzerklärung'}</a>.
+          </p>
+
+          <p id="contact-status" class="hidden text-sm sm:text-base rounded-xl border px-4 py-3" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Shown in place of the form after a successful send -->
+        <div id="contact-success" class="hidden py-6 text-left" role="status" aria-live="polite" tabindex="-1">
+          <span class="w-12 h-12 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 flex items-center justify-center mb-5" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <h3 class="text-2xl text-white mb-3" data-i18n="contact.success.heading">{isEn ? 'Message received.' : 'Nachricht ist angekommen.'}</h3>
+          <p class="text-zinc-400 leading-relaxed max-w-md" data-i18n="contact.success.text">
+            {isEn ? 'Thanks! I will get back to you within 24 hours, usually sooner, with an honest first assessment and a suggestion for a short call.' : 'Danke! Ich melde mich innerhalb von 24 Stunden, meist schneller, mit einer ehrlichen ersten Einschätzung und einem Terminvorschlag für ein kurzes Gespräch.'}
+          </p>
+          <button type="button" id="contact-again" class="btn btn-secondary text-sm mt-7" data-i18n="contact.success.again">{isEn ? 'Send another message' : 'Weitere Nachricht senden'}</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -84,27 +183,49 @@ const isEn = lang === 'en';
           ctaObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.15 });
     if (ctaSection) ctaObserver.observe(ctaSection);
 
     // AJAX form submit: keep the visitor on the page and confirm inline
-    const form = document.getElementById('contact-form');
-    const submitBtn = document.getElementById('contact-submit');
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
     const statusEl = document.getElementById('contact-status');
-    if (form && submitBtn && statusEl && !form.dataset.ajaxBound) {
+    const successEl = document.getElementById('contact-success');
+    const againBtn = document.getElementById('contact-again');
+    if (form && submitBtn && statusEl && successEl && !form.dataset.ajaxBound) {
       form.dataset.ajaxBound = 'true';
       const getStrings = () => {
         const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
-        const dict = window.__SITE_DATA__?.[lang]?.contact?.form ?? {};
+        const dict = (window as any).__SITE_DATA__?.[lang]?.contact?.form ?? {};
         return {
           sending: dict.sending ?? (lang === 'en' ? 'Sending …' : 'Wird gesendet …'),
-          success: dict.success ?? (lang === 'en' ? 'Thanks for your message! I usually reply within 24 hours.' : 'Danke für deine Nachricht! Ich melde mich in der Regel innerhalb von 24 Stunden.'),
-          error: dict.error ?? (lang === 'en' ? "That didn't work. Please email me directly." : 'Das hat leider nicht geklappt. Schreib mir bitte direkt per E-Mail.'),
+          invalid: dict.invalid ?? (lang === 'en' ? 'Please fill in name, a valid email, and your message.' : 'Bitte Name, eine gültige E-Mail-Adresse und deine Nachricht ausfüllen.'),
+          error: dict.error ?? (lang === 'en' ? "That didn't work. Please email me directly at nikolas.maerker@gmail.com." : 'Das hat leider nicht geklappt. Schreib mir bitte direkt an nikolas.maerker@gmail.com.'),
         };
       };
+      const showStatus = (text: string, kind: 'error') => {
+        statusEl.textContent = text;
+        statusEl.className = kind === 'error'
+          ? 'text-sm sm:text-base rounded-xl border px-4 py-3 border-red-500/40 bg-red-500/10 text-red-200'
+          : '';
+      };
+
+      // Mark fields only after the visitor has interacted, not on page load
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field[required]').forEach(field => {
+        field.addEventListener('blur', () => field.classList.add('touched'));
+      });
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const strings = getStrings();
+
+        if (!form.checkValidity()) {
+          form.querySelectorAll('.field[required]').forEach(f => f.classList.add('touched'));
+          showStatus(strings.invalid, 'error');
+          (form.querySelector(':invalid') as HTMLElement | null)?.focus();
+          return;
+        }
+
         const submitLabel = submitBtn.querySelector('span');
         const originalLabel = submitLabel?.textContent;
         submitBtn.disabled = true;
@@ -118,15 +239,22 @@ const isEn = lang === 'en';
           });
           if (!response.ok) throw new Error('Formspree error');
           form.reset();
-          statusEl.textContent = strings.success;
-          statusEl.className = 'text-sm sm:text-base rounded-xl border px-4 py-3 border-cyan-500/40 bg-cyan-500/10 text-cyan-200';
+          form.querySelectorAll('.touched').forEach(f => f.classList.remove('touched'));
+          form.classList.add('hidden');
+          successEl.classList.remove('hidden');
+          successEl.focus({ preventScroll: true });
         } catch (err) {
-          statusEl.textContent = strings.error;
-          statusEl.className = 'text-sm sm:text-base rounded-xl border px-4 py-3 border-red-500/40 bg-red-500/10 text-red-200';
+          showStatus(strings.error, 'error');
         } finally {
           submitBtn.disabled = false;
           if (submitLabel && originalLabel) submitLabel.textContent = originalLabel;
         }
+      });
+
+      againBtn?.addEventListener('click', () => {
+        successEl.classList.add('hidden');
+        form.classList.remove('hidden');
+        (form.querySelector('#cf-name') as HTMLElement | null)?.focus();
       });
     }
 
