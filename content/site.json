@@ -204,7 +204,9 @@
     },
     "testimonials": {
       "eyebrow": "Kundenstimmen",
-      "heading": "Was Kunden sagen."
+      "heading": "Was Kunden sagen.",
+      "more": "Ganzes Feedback lesen",
+      "less": "Weniger anzeigen"
     },
     "process": {
       "eyebrow": "Ablauf",
@@ -482,7 +484,9 @@
     },
     "testimonials": {
       "eyebrow": "Client feedback",
-      "heading": "What clients say."
+      "heading": "What clients say.",
+      "more": "Read full feedback",
+      "less": "Show less"
     },
     "process": {
       "eyebrow": "My Process",
