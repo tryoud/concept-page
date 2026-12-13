@@ -1,0 +1,221 @@
+---
+/**
+ * Vorher-Nachher-Slider ohne Bibliothek.
+ *
+ * Ein unsichtbarer <input type="range"> liegt ueber beiden Bildern: Er
+ * liefert Ziehen per Maus und Finger sowie Bedienung per Tastatur (Pfeile,
+ * Pos1, Ende) und Screenreader-Ansage gratis. Das Skript setzt nur die
+ * CSS-Variable --pos; ohne JavaScript bleibt der Regler bei 50 %.
+ *
+ * Beide Bilder muessen exakt dieselbe Groesse und denselben Ausschnitt haben.
+ *
+ * Intro: Sobald der Slider zur Haelfte sichtbar ist, schwenkt der Regler
+ * einmal nach links und rechts, damit sofort klar ist, dass man ziehen kann.
+ * Entfaellt bei prefers-reduced-motion und bricht ab, sobald jemand den
+ * Regler selbst anfasst.
+ */
+interface Props {
+  before: string;
+  after: string;
+  beforeAlt: string;
+  afterAlt: string;
+  width: number;
+  height: number;
+  beforeLabel?: string;
+  afterLabel?: string;
+  /** Beschriftung des Reglers fuer Screenreader. */
+  label?: string;
+  start?: number;
+  /** Optionale srcset-Angaben, z. B. fuer 800- und 1600-px-Varianten. */
+  beforeSrcset?: string;
+  afterSrcset?: string;
+  sizes?: string;
+  /** Optional data-i18n-Schluessel fuer die Beschriftungen (clientseitige Sprachumschaltung). */
+  beforeLabelKey?: string;
+  afterLabelKey?: string;
+  class?: string;
+}
+
+const {
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  width,
+  height,
+  beforeLabel = 'Vorher',
+  afterLabel = 'Nachher',
+  label = 'Vorher-Nachher-Vergleich: Regler verschieben',
+  start = 50,
+  beforeSrcset,
+  afterSrcset,
+  sizes,
+  beforeLabelKey,
+  afterLabelKey,
+  class: className = '',
+} = Astro.props;
+---
+
+<figure class:list={['ba', className]} style={`--pos:${start}%; aspect-ratio:${width} / ${height};`} data-before-after>
+  <img class="ba-img" src={after} srcset={afterSrcset} sizes={sizes} alt={afterAlt} width={width} height={height} loading="lazy" decoding="async" />
+  <img class="ba-img ba-before" src={before} srcset={beforeSrcset} sizes={sizes} alt={beforeAlt} width={width} height={height} loading="lazy" decoding="async" />
+
+  <span class="ba-tag ba-tag-before" aria-hidden="true" data-i18n={beforeLabelKey}>{beforeLabel}</span>
+  <span class="ba-tag ba-tag-after" aria-hidden="true" data-i18n={afterLabelKey}>{afterLabel}</span>
+
+  <span class="ba-handle" aria-hidden="true">
+    <span class="ba-knob">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
+      </svg>
+    </span>
+  </span>
+
+  <input class="ba-range" type="range" min="0" max="100" step="1" value={start} aria-label={label} />
+</figure>
+
+<style>
+  .ba {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #f4f4f5;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+
+  .ba-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+  }
+
+  /* Das Vorher-Bild liegt oben und wird rechts vom Regler abgeschnitten. */
+  .ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  .ba-tag {
+    position: absolute;
+    top: 0.75rem;
+    z-index: 2;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.62);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  .ba-tag-before { left: 0.75rem; }
+  .ba-tag-after { right: 0.75rem; }
+
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 2;
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+    pointer-events: none;
+  }
+
+  .ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Unsichtbar, aber ueber die ganze Flaeche ziehbar und fokussierbar. */
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  .ba:has(.ba-range:focus-visible) .ba-knob {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-before-after]')) {
+    const range = figure.querySelector<HTMLInputElement>('.ba-range');
+    if (!range) continue;
+    const set = (v: number) => figure.style.setProperty('--pos', `${v}%`);
+    const update = () => set(Number(range.value));
+    range.addEventListener('input', update);
+    update();
+
+    if (reduceMotion || !('IntersectionObserver' in window)) continue;
+
+    // Einmaliger Schwenk: Start -> 12 % -> 88 % -> Start, weich ein- und ausgeblendet.
+    let frame = 0;
+    let cancelled = false;
+    const stop = () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+    for (const ev of ['pointerdown', 'keydown', 'input', 'touchstart']) {
+      range.addEventListener(ev, stop, { passive: true });
+    }
+
+    const home = Number(range.value);
+    const keys = [home, 12, 88, home];
+    const duration = 2600;
+    const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+    const play = () => {
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        if (cancelled) return;
+        const p = Math.min((now - t0) / duration, 1);
+        const seg = Math.min(Math.floor(p * (keys.length - 1)), keys.length - 2);
+        const local = ease(p * (keys.length - 1) - seg);
+        const v = keys[seg] + (keys[seg + 1] - keys[seg]) * local;
+        set(v);
+        if (p < 1) frame = requestAnimationFrame(tick);
+        else range.value = String(home);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          setTimeout(() => !cancelled && play(), 400);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(figure);
+  }
+</script>

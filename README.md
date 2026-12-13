@@ -59,7 +59,14 @@ runs the content is simply visible rather than an empty page.
 
 ## Screenshots
 
-Hero and Work thumbnails come from WordPress's public mshots service, which renders each
-client site on demand. A cold cache can take a few seconds and returns a blank frame in
-the meantime, which is why the cards carry their own placeholder tone. Committing real
-screenshots to `public/` would remove that third-party dependency.
+Hero and Work thumbnails are committed files in `public/work/`: `<key>-800.webp` and
+`<key>-1600.webp`, where `<key>` is the project key in `Work.astro`. They were captured
+from the live client sites in headless Chrome at a 1440x900 viewport and 2x scale, then
+converted with `cwebp -q 80 -resize 1600 0` (and `800 0`). Refresh them when a client
+site changes visibly; a new project needs both files under its key.
+
+## Fonts
+
+Inter and Space Grotesk are self-hosted through `@fontsource-variable/*` (imported in
+`Layout.astro`, which also preloads the Latin subsets). Nothing is loaded from Google's
+servers, which German courts have treated as a GDPR violation - keep it that way.

@@ -145,13 +145,62 @@
       "heading": "Live und im Einsatz.",
       "subline": "Jede Seite hier unten ist gerade online - klick dich durch und urteile selbst.",
       "items": {
+        "hnopraxis": "Relaunch einer Facharztpraxis - eigener Bereich je Ärztin, Online-Termine über Doctolib und Ladezeit von 7 auf 2 Sekunden.",
         "focuspartner": "Konzept, Design und Entwicklung einer Produktseite - statisch mit Astro gebaut und weltweit per CDN ausgeliefert.",
         "examdraft": "Landingpage für eine KI-Lernplattform - vom ersten Entwurf bis zum Launch, auf Anmeldungen optimiert.",
         "tum": "Relaunch der Alumni-Plattform der TUM School of Management - neue Informationsarchitektur und ein zeitgemäßer Auftritt.",
         "cantero": "Beratungswebsite mit klarer Conversion-Führung - Positionierung, Text und Umsetzung aus einer Hand.",
         "wiro": "Relaunch des Alumni-Netzwerks - klare Struktur, moderner Auftritt und einfache Pflege für den Verein."
       },
-      "visit": "Besuchen →"
+      "visit": "Besuchen →",
+      "ctaText": "Dein Unternehmen als nächste Referenz?",
+      "cta": "Projekt besprechen"
+    },
+    "showcase": {
+      "eyebrow": "Vorher / Nachher",
+      "heading": "Aus alt wird neu.",
+      "lead": "Relaunch der HNO-Praxis Frankfurt - eigener Bereich je Ärztin, Online-Termine über Doctolib und eine Seite, die auf dem Smartphone schnell lädt.",
+      "link": "Neue Website ansehen ↗",
+      "before": "Vorher",
+      "after": "Nachher",
+      "sliderLabel": "Vorher-Nachher-Vergleich: Regler verschieben",
+      "hint": "Regler ziehen, um alte und neue Startseite zu vergleichen",
+      "beforeAlt": "Startseite der bisherigen Website der HNO-Praxis Frankfurt",
+      "afterAlt": "Startseite der neuen Website der HNO-Praxis Frankfurt",
+      "stats": {
+        "performance": {
+          "label": "Lighthouse-Performance (Smartphone)",
+          "before": "72",
+          "after": "98"
+        },
+        "lcp": {
+          "label": "Hauptinhalt sichtbar nach",
+          "before": "7,1 s",
+          "after": "2,0 s"
+        },
+        "weight": {
+          "label": "Gewicht der Startseite",
+          "before": "1,1 MB",
+          "after": "232 KB"
+        }
+      },
+      "note": "Gemessen mit Lighthouse 12, Smartphone-Profil, Startseite, November 2026."
+    },
+    "about": {
+      "eyebrow": "Wer dahinter steckt",
+      "headingPrefix": "Kein Agentur-Apparat.",
+      "headingAccent": "Sondern ich.",
+      "p1": "Ich bin Nikolas Maerker, der Kopf hinter tryoud. Ich entwickle Websites und produziere den Foto-, Video- und Drohnencontent dafür selbst. Vom ersten Gespräch bis zum Launch sprichst du also mit genau der Person, die am Ende auch umsetzt.",
+      "p2": "Meine Kunden reichen von Alumni-Netzwerken wie TUM Management Alumni über Beratungen bis zu jungen SaaS-Produkten. Gemeinsam ist allen: Sie wollten eine Website, die nach ihnen aussieht - nicht nach einem Template.",
+      "caption": "Im Einsatz: Videoproduktion auf einem Event",
+      "facts": {
+        "live": { "label": "Websites live im Einsatz" },
+        "reply": { "label": "Antwort auf jede Anfrage" },
+        "price": { "value": "Festpreis", "label": "Vor dem Projektstart" },
+        "contact": { "label": "Ansprechpartner für alles" }
+      },
+      "cta": "Kostenloses Erstgespräch",
+      "linkedin": "Profil auf LinkedIn"
     },
     "testimonials": {
       "eyebrow": "Kundenstimmen",
@@ -197,17 +246,44 @@
       "subline": "Erzähl mir kurz von deinem Projekt - du bekommst in der Regel innerhalb von 24 Stunden eine ehrliche Einschätzung.",
       "directLabel": "Oder direkt per E-Mail:",
       "reassurance": "Unverbindlich und kostenlos - keine Newsletter, keine Warteschleife.",
+      "nextHeading": "So geht es weiter",
+      "next": {
+        "reply": "Antwort innerhalb von 24 Stunden",
+        "call": "Kostenloses 30-Minuten-Gespräch",
+        "quote": "Festpreis-Angebot, erst dann geht es los"
+      },
       "form": {
         "name": "Name",
         "email": "E-Mail",
-        "serviceDefault": "Was brauchst du?",
+        "company": "Unternehmen",
+        "phone": "Telefon für Rückruf",
+        "optional": "optional",
+        "serviceLabel": "Was brauchst du?",
+        "serviceDefault": "Bitte wählen",
         "serviceOther": "Etwas anderes",
-        "subject": "Betreff",
+        "budget": "Budget",
+        "budgetDefault": "Bitte wählen",
+        "budgets": {
+          "lt-1500": "unter 1.500 €",
+          "1500-3000": "1.500 - 3.000 €",
+          "3000-6000": "3.000 - 6.000 €",
+          "gt-6000": "über 6.000 €",
+          "open": "Noch offen"
+        },
         "message": "Nachricht",
-        "submit": "Nachricht senden",
+        "messagePlaceholder": "Worum geht es? Z. B. neue Website, Relaunch, Imagefilm - ein Link zur aktuellen Seite hilft.",
+        "submit": "Anfrage senden",
+        "replyNote": "Meist noch am selben Tag beantwortet.",
+        "privacy": "Deine Angaben nutze ich nur, um deine Anfrage zu beantworten. Mehr dazu in der",
+        "privacyLink": "Datenschutzerklärung",
         "sending": "Wird gesendet …",
-        "success": "Danke für deine Nachricht! Ich melde mich in der Regel innerhalb von 24 Stunden.",
-        "error": "Das hat leider nicht geklappt. Schreib mir bitte direkt per E-Mail."
+        "invalid": "Bitte Name, eine gültige E-Mail-Adresse und deine Nachricht ausfüllen.",
+        "error": "Das hat leider nicht geklappt. Schreib mir bitte direkt an nikolas.maerker@gmail.com."
+      },
+      "success": {
+        "heading": "Nachricht ist angekommen.",
+        "text": "Danke! Ich melde mich innerhalb von 24 Stunden, meist schneller, mit einer ehrlichen ersten Einschätzung und einem Terminvorschlag für ein kurzes Gespräch.",
+        "again": "Weitere Nachricht senden"
       }
     },
     "footer": {
@@ -347,13 +423,62 @@
       "heading": "Live and in use.",
       "subline": "Every site below is online right now - click through and judge for yourself.",
       "items": {
+        "hnopraxis": "Relaunch of a specialist practice - a section per doctor, online booking via Doctolib and load time down from 7 to 2 seconds.",
         "focuspartner": "Concept, design, and development of a product page - statically built with Astro, delivered worldwide via CDN.",
         "examdraft": "Landing page for an AI learning platform - from first draft to launch, optimized for sign-ups.",
         "tum": "Relaunch of the TUM School of Management alumni platform - new information architecture and a contemporary look.",
         "cantero": "Consulting website with clear conversion guidance - positioning, copy, and build from one source.",
         "wiro": "Relaunch of the alumni network - clear structure, modern look, and easy maintenance for the association."
       },
-      "visit": "Visit →"
+      "visit": "Visit →",
+      "ctaText": "Your company as the next reference?",
+      "cta": "Discuss your project"
+    },
+    "showcase": {
+      "eyebrow": "Before / after",
+      "heading": "Old site, new site.",
+      "lead": "Relaunch of an ENT practice in Frankfurt - a section per doctor, online booking via Doctolib and a site that loads fast on phones.",
+      "link": "View the new site ↗",
+      "before": "Before",
+      "after": "After",
+      "sliderLabel": "Before/after comparison: move the slider",
+      "hint": "Drag the slider to compare the old and new home page",
+      "beforeAlt": "Home page of the practice's previous website",
+      "afterAlt": "Home page of the practice's new website",
+      "stats": {
+        "performance": {
+          "label": "Lighthouse performance (mobile)",
+          "before": "72",
+          "after": "98"
+        },
+        "lcp": {
+          "label": "Main content visible after",
+          "before": "7.1 s",
+          "after": "2.0 s"
+        },
+        "weight": {
+          "label": "Home page weight",
+          "before": "1.1 MB",
+          "after": "232 KB"
+        }
+      },
+      "note": "Measured with Lighthouse 12, mobile profile, home page, November 2026."
+    },
+    "about": {
+      "eyebrow": "Who is behind it",
+      "headingPrefix": "No agency machine.",
+      "headingAccent": "Just me.",
+      "p1": "I'm Nikolas Maerker, the person behind tryoud. I build websites and shoot the photo, video, and drone content for them myself. From the first call to launch you talk to exactly the person who does the work.",
+      "p2": "My clients range from alumni networks like TUM Management Alumni to consultancies and young SaaS products. What they share: they wanted a website that looks like them, not like a template.",
+      "caption": "On set: video production at an event",
+      "facts": {
+        "live": { "label": "Websites live and in use" },
+        "reply": { "label": "Reply to every inquiry" },
+        "price": { "value": "Fixed price", "label": "Before the project starts" },
+        "contact": { "label": "Point of contact for everything" }
+      },
+      "cta": "Book a free intro call",
+      "linkedin": "Profile on LinkedIn"
     },
     "testimonials": {
       "eyebrow": "Client feedback",
@@ -399,17 +524,44 @@
       "subline": "Tell me briefly about your project - you'll usually get an honest assessment within 24 hours.",
       "directLabel": "Or email me directly:",
       "reassurance": "Free and non-binding - no newsletters, no hold music.",
+      "nextHeading": "What happens next",
+      "next": {
+        "reply": "Reply within 24 hours",
+        "call": "Free 30-minute call",
+        "quote": "Fixed-price quote before anything starts"
+      },
       "form": {
         "name": "Name",
         "email": "Email",
-        "serviceDefault": "What do you need?",
+        "company": "Company",
+        "phone": "Phone for a callback",
+        "optional": "optional",
+        "serviceLabel": "What do you need?",
+        "serviceDefault": "Please choose",
         "serviceOther": "Something else",
-        "subject": "Subject",
+        "budget": "Budget",
+        "budgetDefault": "Please choose",
+        "budgets": {
+          "lt-1500": "under €1,500",
+          "1500-3000": "€1,500 - 3,000",
+          "3000-6000": "€3,000 - 6,000",
+          "gt-6000": "over €6,000",
+          "open": "Not sure yet"
+        },
         "message": "Message",
-        "submit": "Send message",
+        "messagePlaceholder": "What is it about? E.g. new website, relaunch, image film - a link to your current site helps.",
+        "submit": "Send inquiry",
+        "replyNote": "Usually answered the same day.",
+        "privacy": "I only use your details to answer your inquiry. More in the",
+        "privacyLink": "privacy policy",
         "sending": "Sending …",
-        "success": "Thanks for your message! I usually reply within 24 hours.",
-        "error": "That didn't work. Please email me directly."
+        "invalid": "Please fill in name, a valid email, and your message.",
+        "error": "That didn't work. Please email me directly at nikolas.maerker@gmail.com."
+      },
+      "success": {
+        "heading": "Message received.",
+        "text": "Thanks! I will get back to you within 24 hours, usually sooner, with an honest first assessment and a suggestion for a short call.",
+        "again": "Send another message"
       }
     },
     "footer": {

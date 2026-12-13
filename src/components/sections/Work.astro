@@ -14,8 +14,18 @@ const projects = [
     tagsEn: ['WordPress', 'Relaunch'],
     de: 'Relaunch der Alumni-Plattform der TUM School of Management - neue Informationsarchitektur und ein zeitgemäßer Auftritt.',
     en: 'Relaunch of the TUM School of Management alumni platform - new information architecture and a contemporary look.',
-    img: 'https://s0.wordpress.com/mshots/v1/https%3A%2F%2Ftum-management-alumni.de%2F?w=1400&h=900',
     alt: 'TUM Management Alumni Screenshot',
+    wide: true,
+  },
+  {
+    key: 'hnopraxis',
+    name: 'HNO-Praxis Frankfurt',
+    href: 'https://hno-praxis-baur-pfisterer.de/',
+    tags: ['Astro', 'Relaunch'],
+    tagsEn: ['Astro', 'Relaunch'],
+    de: 'Relaunch einer Facharztpraxis - eigener Bereich je Ärztin, Online-Termine über Doctolib und Ladezeit von 7 auf 2 Sekunden.',
+    en: 'Relaunch of a specialist practice - a section per doctor, online booking via Doctolib and load time down from 7 to 2 seconds.',
+    alt: 'HNO-Praxis Frankfurt Screenshot',
     wide: true,
   },
   {
@@ -26,7 +36,6 @@ const projects = [
     tagsEn: ['Astro', 'Product page'],
     de: 'Konzept, Design und Entwicklung einer Produktseite - statisch mit Astro gebaut und weltweit per CDN ausgeliefert.',
     en: 'Concept, design, and development of a product page - statically built with Astro, delivered worldwide via CDN.',
-    img: 'https://s0.wordpress.com/mshots/v1/https%3A%2F%2Ffocuspartner.app%2F?w=1400&h=900',
     alt: 'Focus Partner Screenshot',
     wide: false,
   },
@@ -38,7 +47,6 @@ const projects = [
     tagsEn: ['Astro', 'SaaS'],
     de: 'Landingpage für eine KI-Lernplattform - vom ersten Entwurf bis zum Launch, auf Anmeldungen optimiert.',
     en: 'Landing page for an AI learning platform - from first draft to launch, optimized for sign-ups.',
-    img: 'https://s0.wordpress.com/mshots/v1/https%3A%2F%2Fexamdraft.com%2F?w=1400&h=900',
     alt: 'ExamDraft Screenshot',
     wide: false,
   },
@@ -50,7 +58,6 @@ const projects = [
     tagsEn: ['Astro', 'Consulting'],
     de: 'Beratungswebsite mit klarer Conversion-Führung - Positionierung, Text und Umsetzung aus einer Hand.',
     en: 'Consulting website with clear conversion guidance - positioning, copy, and build from one source.',
-    img: 'https://s0.wordpress.com/mshots/v1/https%3A%2F%2Fwww.cantero-consulting.de%2F?w=1400&h=900',
     alt: 'Cantero Consulting Screenshot',
     wide: false,
   },
@@ -62,7 +69,6 @@ const projects = [
     tagsEn: ['WordPress', 'Relaunch'],
     de: 'Relaunch des Alumni-Netzwerks - klare Struktur, moderner Auftritt und einfache Pflege für den Verein.',
     en: 'Relaunch of the alumni network - clear structure, modern look, and easy maintenance for the association.',
-    img: 'https://s0.wordpress.com/mshots/v1/https%3A%2F%2Fwww.wiro-alumni.de%2F?w=1400&h=900',
     alt: 'WIRO Alumni Screenshot',
     wide: false,
   },
@@ -93,8 +99,14 @@ const projects = [
           style={`--reveal-delay: ${Math.min(i, 3) * 70}ms`}
         >
           <div class={`relative overflow-hidden bg-[#15181d] ${p.wide ? 'aspect-[16/10] md:aspect-[21/9]' : 'aspect-[16/10]'}`}>
+            <!-- Screenshots live in public/work (1440x900 viewport, captured at 2x) so the
+                 cards no longer depend on a third-party render that can come back blank -->
             <img
-              src={p.img}
+              src={`/work/${p.key}-800.webp`}
+              srcset={`/work/${p.key}-800.webp 800w, /work/${p.key}-1600.webp 1600w`}
+              sizes={p.wide ? '(min-width: 1216px) 1136px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
+              width="1600"
+              height="1000"
               alt={p.alt}
               class="w-full h-full object-cover object-top opacity-85 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-[1.02]"
               loading="lazy"
@@ -131,6 +143,15 @@ const projects = [
           </div>
         </a>
       ))}
+    </div>
+
+    <!-- The section that does the most convincing previously ended without a next step -->
+    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 reveal-on-scroll">
+      <p class="text-zinc-300" data-i18n="work.ctaText">{isEn ? 'Your company as the next reference?' : 'Dein Unternehmen als nächste Referenz?'}</p>
+      <a href="#contact" class="group btn btn-secondary text-sm w-full sm:w-auto">
+        <span data-i18n="work.cta">{isEn ? 'Discuss your project' : 'Projekt besprechen'}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
     </div>
   </div>
 </section>

@@ -31,7 +31,14 @@ interface Testimonial {
      avatar: '/testimonials/person.jpg',
    },
    ------------------------------------------------------------------ */
-const testimonials: Testimonial[] = [];
+const testimonials: Testimonial[] = [
+  {
+    quote: "Wir sind mehr als zufrieden mit der Erstellung unserer Praxis-Homepage! Besonders begeistert hat uns die freundliche Art, die unglaublich schnelle Antwortzeit und die sofortige Umsetzung all unserer Wünsche. Was wir besonders zu schätzen wissen, ist, dass Nikolas nicht einfach nur umgesetzt, sondern auch wirklich mitgedacht hat. Auf wichtige Details, rechtliche Vorgaben und sogar Fehler unsererseits wurden wir aufmerksam gemacht – und das immer auf eine sehr nette und freundliche Art. Der gesamte Kontakt war unkompliziert, herzlich und absolut zuverlässig. Dazu noch ein wirklich sehr faires Preis-Leistungs-Verhältnis!",
+    name: 'Dr. med. Lara Pfisterer',
+    role: 'Fachärztin, HNO-Praxis Frankfurt',
+    roleEn: 'Physician, ENT Practice Frankfurt (quote in German)',
+  },
+];
 ---
 
 {testimonials.length > 0 && (

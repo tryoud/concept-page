@@ -14,12 +14,12 @@ const chips = [
 const clients = ['TUM Management Alumni', 'Cantero Consulting', 'ExamDraft', 'WIRO e.V.', 'Focus Partner'];
 
 /* The showcase stack. Order matters: last entry renders on top / closest to the viewer.
-   Screenshots come from the same mshots service the Work section uses. */
+   Screenshots are the same local files the Work section uses (public/work). */
 const showcase = [
-  { name: 'Focus Partner', domain: 'focuspartner.app', url: 'https%3A%2F%2Ffocuspartner.app%2F' },
-  { name: 'ExamDraft', domain: 'examdraft.com', url: 'https%3A%2F%2Fexamdraft.com%2F' },
-  { name: 'Cantero Consulting', domain: 'cantero-consulting.de', url: 'https%3A%2F%2Fwww.cantero-consulting.de%2F' },
-  { name: 'TUM Management Alumni', domain: 'tum-management-alumni.de', url: 'https%3A%2F%2Ftum-management-alumni.de%2F' },
+  { name: 'Focus Partner', domain: 'focuspartner.app', shot: 'focuspartner' },
+  { name: 'ExamDraft', domain: 'examdraft.com', shot: 'examdraft' },
+  { name: 'Cantero Consulting', domain: 'cantero-consulting.de', shot: 'cantero' },
+  { name: 'TUM Management Alumni', domain: 'tum-management-alumni.de', shot: 'tum' },
 ];
 const front = showcase[showcase.length - 1];
 ---
@@ -79,10 +79,12 @@ const front = showcase[showcase.length - 1];
               <span class="showcase-url">{front.domain}</span>
             </div>
             <img
-              src={`https://s0.wordpress.com/mshots/v1/${front.url}?w=1000&h=680`}
+              src={`/work/${front.shot}-800.webp`}
+              srcset={`/work/${front.shot}-800.webp 800w, /work/${front.shot}-1600.webp 1600w`}
+              sizes="(min-width: 640px) 30rem, 100vw"
               alt=""
-              width="1000"
-              height="680"
+              width="1600"
+              height="1000"
               loading="eager"
               fetchpriority="low"
               decoding="async"
@@ -117,10 +119,12 @@ const front = showcase[showcase.length - 1];
                 <span class="showcase-url">{s.domain}</span>
               </div>
               <img
-                src={`https://s0.wordpress.com/mshots/v1/${s.url}?w=1000&h=680`}
+                src={`/work/${s.shot}-800.webp`}
+                srcset={`/work/${s.shot}-800.webp 800w, /work/${s.shot}-1600.webp 1600w`}
+                sizes="27rem"
                 alt=""
-                width="1000"
-                height="680"
+                width="1600"
+                height="1000"
                 loading={i >= showcase.length - 2 ? 'eager' : 'lazy'}
                 decoding="async"
               />
@@ -222,10 +226,10 @@ const front = showcase[showcase.length - 1];
     height: auto;
     object-fit: cover;
     object-position: top center;
-    /* mshots renders on white; knock it back so bright shots don't blow out the dark hero */
+    /* The client sites are mostly light; knock them back so they don't blow out the dark hero */
     filter: saturate(0.92) brightness(0.92);
-    /* Placeholder tone while the screenshot service responds, so a slow or failed
-       shot reads as an empty browser window rather than a broken image */
+    /* Placeholder tone while the screenshot loads, so a slow connection shows an
+       empty browser window rather than a broken image */
     background: #15181d;
   }
 
