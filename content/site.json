@@ -142,6 +142,7 @@
       "heading": "Live und im Einsatz.",
       "subline": "Jede Seite hier unten ist gerade online - klick dich durch und urteile selbst.",
       "items": {
+        "hnopraxis": "Relaunch einer Facharztpraxis - eigener Bereich je Ärztin, Online-Termine über Doctolib und Ladezeit von 7 auf 2 Sekunden.",
         "focuspartner": "Konzept, Design und Entwicklung einer Produktseite - statisch mit Astro gebaut und weltweit per CDN ausgeliefert.",
         "examdraft": "Landingpage für eine KI-Lernplattform - vom ersten Entwurf bis zum Launch, auf Anmeldungen optimiert.",
         "tum": "Relaunch der Alumni-Plattform der TUM School of Management - neue Informationsarchitektur und ein zeitgemäßer Auftritt.",
@@ -151,6 +152,36 @@
       "visit": "Besuchen →",
       "ctaText": "Dein Unternehmen als nächste Referenz?",
       "cta": "Projekt besprechen"
+    },
+    "showcase": {
+      "eyebrow": "Vorher / Nachher",
+      "heading": "Aus alt wird neu.",
+      "lead": "Relaunch der HNO-Praxis Frankfurt - eigener Bereich je Ärztin, Online-Termine über Doctolib und eine Seite, die auf dem Smartphone schnell lädt.",
+      "link": "Neue Website ansehen ↗",
+      "before": "Vorher",
+      "after": "Nachher",
+      "sliderLabel": "Vorher-Nachher-Vergleich: Regler verschieben",
+      "hint": "Regler ziehen, um alte und neue Startseite zu vergleichen",
+      "beforeAlt": "Startseite der bisherigen Website der HNO-Praxis Frankfurt",
+      "afterAlt": "Startseite der neuen Website der HNO-Praxis Frankfurt",
+      "stats": {
+        "performance": {
+          "label": "Lighthouse-Performance (Smartphone)",
+          "before": "72",
+          "after": "98"
+        },
+        "lcp": {
+          "label": "Hauptinhalt sichtbar nach",
+          "before": "7,1 s",
+          "after": "2,0 s"
+        },
+        "weight": {
+          "label": "Gewicht der Startseite",
+          "before": "1,1 MB",
+          "after": "232 KB"
+        }
+      },
+      "note": "Gemessen mit Lighthouse 12, Smartphone-Profil, Startseite, November 2026."
     },
     "about": {
       "eyebrow": "Wer dahinter steckt",
@@ -386,6 +417,7 @@
       "heading": "Live and in use.",
       "subline": "Every site below is online right now - click through and judge for yourself.",
       "items": {
+        "hnopraxis": "Relaunch of a specialist practice - a section per doctor, online booking via Doctolib and load time down from 7 to 2 seconds.",
         "focuspartner": "Concept, design, and development of a product page - statically built with Astro, delivered worldwide via CDN.",
         "examdraft": "Landing page for an AI learning platform - from first draft to launch, optimized for sign-ups.",
         "tum": "Relaunch of the TUM School of Management alumni platform - new information architecture and a contemporary look.",
@@ -395,6 +427,36 @@
       "visit": "Visit →",
       "ctaText": "Your company as the next reference?",
       "cta": "Discuss your project"
+    },
+    "showcase": {
+      "eyebrow": "Before / after",
+      "heading": "Old site, new site.",
+      "lead": "Relaunch of an ENT practice in Frankfurt - a section per doctor, online booking via Doctolib and a site that loads fast on phones.",
+      "link": "View the new site ↗",
+      "before": "Before",
+      "after": "After",
+      "sliderLabel": "Before/after comparison: move the slider",
+      "hint": "Drag the slider to compare the old and new home page",
+      "beforeAlt": "Home page of the practice's previous website",
+      "afterAlt": "Home page of the practice's new website",
+      "stats": {
+        "performance": {
+          "label": "Lighthouse performance (mobile)",
+          "before": "72",
+          "after": "98"
+        },
+        "lcp": {
+          "label": "Main content visible after",
+          "before": "7.1 s",
+          "after": "2.0 s"
+        },
+        "weight": {
+          "label": "Home page weight",
+          "before": "1.1 MB",
+          "after": "232 KB"
+        }
+      },
+      "note": "Measured with Lighthouse 12, mobile profile, home page, November 2026."
     },
     "about": {
       "eyebrow": "Who is behind it",

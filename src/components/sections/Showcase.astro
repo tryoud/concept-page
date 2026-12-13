@@ -1,0 +1,59 @@
+---
+import BeforeAfter from '../BeforeAfter.astro';
+import siteData from '../../../content/site.json';
+
+interface Props {
+  lang?: string;
+}
+const { lang = 'de' } = Astro.props;
+const t = (siteData as any)[lang === 'en' ? 'en' : 'de'].showcase;
+const stats = ['performance', 'lcp', 'weight'] as const;
+const img = (v: string, w: number) => `/work/hno-praxis/start-desktop-${v}-${w}.webp`;
+---
+
+<section id="showcase" class="section w-full bg-[#0b0c0e] relative z-40 border-t border-white/10" aria-labelledby="showcase-heading">
+  <div class="shell">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 reveal-on-scroll">
+      <div class="max-w-2xl">
+        <span class="eyebrow mb-3" data-i18n="showcase.eyebrow">{t.eyebrow}</span>
+        <h2 id="showcase-heading" class="text-3xl md:text-5xl text-white leading-[1.1]" data-i18n="showcase.heading">{t.heading}</h2>
+        <p class="mt-5 text-zinc-400 leading-relaxed" data-i18n="showcase.lead">{t.lead}</p>
+      </div>
+      <a href="https://hno-praxis-baur-pfisterer.de/" target="_blank" rel="noopener" class="shrink-0 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors" data-i18n="showcase.link">{t.link}</a>
+    </div>
+
+    <div class="reveal-on-scroll rounded-2xl border border-white/10 bg-[#0f1114] p-2 md:p-3">
+      <BeforeAfter
+        before={img('alt', 1600)}
+        after={img('neu', 1600)}
+        beforeSrcset={`${img('alt', 800)} 800w, ${img('alt', 1600)} 1600w`}
+        afterSrcset={`${img('neu', 800)} 800w, ${img('neu', 1600)} 1600w`}
+        sizes="(min-width: 1216px) 1136px, 100vw"
+        beforeAlt={t.beforeAlt}
+        afterAlt={t.afterAlt}
+        beforeLabel={t.before}
+        afterLabel={t.after}
+        beforeLabelKey="showcase.before"
+        afterLabelKey="showcase.after"
+        label={t.sliderLabel}
+        width={1600}
+        height={1000}
+      />
+    </div>
+    <p class="mt-3 text-center text-xs text-zinc-500" data-i18n="showcase.hint">{t.hint}</p>
+
+    <dl class="mt-10 grid gap-4 sm:grid-cols-3">
+      {stats.map((k, i) => (
+        <div class="card reveal-on-scroll p-6" style={`--reveal-delay: ${i * 70}ms`}>
+          <dt class="text-sm text-zinc-400" data-i18n={`showcase.stats.${k}.label`}>{t.stats[k].label}</dt>
+          <dd class="mt-2 flex items-baseline gap-3">
+            <span class="text-lg text-zinc-500 line-through decoration-zinc-600" data-i18n={`showcase.stats.${k}.before`}>{t.stats[k].before}</span>
+            <span aria-hidden="true" class="text-zinc-500">→</span>
+            <span class="text-3xl font-semibold text-white" data-i18n={`showcase.stats.${k}.after`}>{t.stats[k].after}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4 text-xs text-zinc-500" data-i18n="showcase.note">{t.note}</p>
+  </div>
+</section>
