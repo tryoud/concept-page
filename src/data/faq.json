@@ -7,15 +7,15 @@
   },
   {
     "q": "Wie lange dauert ein Projekt?",
-    "a": "Eine Landingpage ist typischerweise in 2 bis 4 Wochen live, eine größere Unternehmensseite in 6 bis 10 Wochen. Der größte Faktor bist meist du selbst: Wie schnell Texte, Freigaben und Zugänge kommen, bestimmt das Tempo.",
+    "a": "Typischerweise ist deine Website in 1 bis 2 Wochen live, eine große Unternehmensseite in 2 bis 4 Wochen. Der größte Faktor bist meist du selbst: Wie schnell Texte, Freigaben und Zugänge kommen, bestimmt das Tempo.",
     "qEn": "How long does a project take?",
-    "aEn": "A landing page is typically live in 2 to 4 weeks, a larger company site in 6 to 10 weeks. The biggest factor is usually you: how fast copy, approvals, and access credentials arrive sets the pace."
+    "aEn": "Your website is typically live in 1 to 2 weeks, a large company site in 2 to 4 weeks. The biggest factor is usually you: how fast copy, approvals, and access credentials arrive sets the pace."
   },
   {
     "q": "Kann ich die Website danach selbst pflegen?",
-    "a": "Ja. Du bekommst die Seite so übergeben, dass dein Team Inhalte selbst ändern kann - bei WordPress über das gewohnte Backend, bei statischen Seiten über einen einfachen Editor. Auf Wunsch übernehme ich die Pflege auch weiterhin.",
+    "a": "Ja. Bei WordPress ändert dein Team Inhalte direkt über das gewohnte Backend. Bei statischen Seiten richte ich dir auf Wunsch einen einfachen Editor ein. Oder ich übernehme die Pflege für dich.",
     "qEn": "Can I maintain the site myself afterwards?",
-    "aEn": "Yes. The site is handed over so your team can change content itself - through the familiar backend on WordPress, or a simple editor on static sites. If you prefer, I keep maintaining it for you."
+    "aEn": "Yes. With WordPress, your team changes content directly in the familiar backend. For static sites, I can set up a simple editor on request. Or I take care of the maintenance for you."
   },
   {
     "q": "Brauche ich eigene Fotos und Videos?",
@@ -25,9 +25,9 @@
   },
   {
     "q": "Arbeitest du auch an bestehenden Websites?",
-    "a": "Ja. Relaunches sind ein großer Teil meiner Arbeit - die Alumni-Plattformen der TUM School of Management und von WIRO e.V. sind Beispiele dafür. Ob Relaunch oder Neubau günstiger ist, klären wir im Erstgespräch ehrlich.",
+    "a": "Ja. Relaunches sind ein großer Teil meiner Arbeit - die Alumni-Plattform der TUM School of Management ist ein Beispiel dafür. Ob Relaunch oder Neubau günstiger ist, klären wir im Erstgespräch ehrlich.",
     "qEn": "Do you work on existing websites too?",
-    "aEn": "Yes. Relaunches are a big part of my work - the alumni platforms of TUM School of Management and WIRO e.V. are examples. Whether a relaunch or a rebuild makes more sense, we assess honestly in the first call."
+    "aEn": "Yes. Relaunches are a big part of my work - the alumni platform of the TUM School of Management is one example. Whether a relaunch or a rebuild makes more sense, we assess honestly in the first call."
   },
   {
     "q": "Was passiert nach dem Launch?",
