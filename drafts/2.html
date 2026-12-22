@@ -1,0 +1,39 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 2: Ring</title><link rel=stylesheet href=base.css><style>
+@font-face{font-family:F;src:url(fonts/schibsted.woff2);font-weight:400 900}
+body{font-family:F,system-ui,sans-serif;background:#fff;color:#111}
+.top a{font-weight:600}.top .m{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
+.cta{padding:.75rem 1.2rem;background:#ff4a1c;color:#160500;border-radius:99px}
+.hero{height:100svh;min-height:640px;display:flex;flex-direction:column;overflow:hidden}
+.say{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem 4rem;align-items:end;padding:clamp(.5rem,2vw,1.5rem) clamp(1.25rem,4vw,3.5rem) 0;position:relative;z-index:2}
+h1{font-size:clamp(2.6rem,6.2vw,6.2rem);font-weight:700;letter-spacing:-.05em;line-height:.97}
+.say p{max-width:27rem;font-size:1.12rem}
+.view{flex:1;perspective:1500px;perspective-origin:50% 10%;touch-action:pan-y;cursor:grab;position:relative;user-select:none;-webkit-user-select:none}
+.view:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:40%;transform-style:preserve-3d}
+.now{position:absolute;left:clamp(1.25rem,4vw,3.5rem);bottom:76px;font-weight:700;font-size:1.25rem;z-index:3}
+.now a{display:block}.now span{display:block;font-weight:400;font-size:1rem}
+.hero{position:relative;background:#ff4a1c;color:#160500}.hero .cta{background:#160500;color:#fff}
+.res{background:#fff;color:#111;padding:clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,3.5rem)}
+.res blockquote{font-size:clamp(1.7rem,4.2vw,4.2rem);font-weight:650;letter-spacing:-.035em;line-height:1.1;max-width:24em}.res p{margin-top:2rem}
+.end{background:#160500;color:#fff;padding:clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,3.5rem) 10rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center}.end h2{font-size:clamp(2rem,5vw,5rem);letter-spacing:-.045em;max-width:12em}.end a{font-weight:700;text-decoration:none;font-size:1.15rem}
+@media(max-width:700px){.say{grid-template-columns:1fr}}
+</style></head><body>
+<section class=hero><header class=top><a class=m href=2.html>tryoud</a><div><a href=#stimme>Kundenstimme</a><a class=cta href=#kontakt>Projekt anfragen</a></div></header>
+<div class=say><h1>Sechs Projekte. Keine Seite wie die andere.</h1><p>Jede Website hier ist gerade online. Dreh dich durch, dann reden wir über deine.</p></div>
+<div class=view role=group aria-label="Projekte, zum Drehen ziehen oder Pfeiltasten nutzen"><div class=ring></div></div><div class=now></div></section>
+<section class=res id=stimme><blockquote>„Wir sind mehr als zufrieden mit der Erstellung unserer Praxis-Homepage!“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p></section>
+<section class=end id=kontakt><h2>Hier fehlt noch deine.</h2><a class=cta href=#kontakt>Projekt anfragen</a></section>
+<script>{
+const P=[['hnopraxis','HNO-Praxis Frankfurt','hno-praxis-baur-pfisterer.de'],['tum','TUM Management Alumni','tum-management-alumni.de'],['wiro','WIRO e.V.','www.wiro-alumni.de'],['cantero','Cantero Consulting','www.cantero-consulting.de'],['examdraft','ExamDraft','examdraft.com'],['focuspartner','Focus Partner','focuspartner.app']];
+const ring=document.querySelector('.ring'),view=document.querySelector('.view'),now=document.querySelector('.now'),N=P.length,S=12,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let R,parts=[],a=20,v=0,down=null,idx=-1,seen=true;
+// Each screenshot is cut into strips so it really bends around the cylinder
+const build=()=>{const w=Math.min(innerWidth*.42,620,innerHeight*.62)*(innerWidth<700?1.55:1),h=w*.625,arc=360/N*.93;R=w/(arc*Math.PI/180);parts=[];ring.innerHTML='';
+P.forEach((p,i)=>{for(let s=0;s<S;s++){const e=document.createElement('i'),sw=w/S,ang=i*360/N+(s-(S-1)/2)*arc/S;e.style.cssText=`position:absolute;width:${sw+1}px;height:${h}px;margin:${-h/2}px 0 0 ${-sw/2}px;background:url(../public/work/${p[0]}-1600.webp) ${-s*sw}px 0/${w}px auto;transform:rotateY(${ang}deg) translateZ(${R}px)`;ring.append(e);parts.push([e,ang])}})};
+const paint=()=>{ring.style.transform=`translateZ(${-R}px) rotateX(-9deg) rotateY(${a}deg)`;for(const [e,g] of parts){const c=Math.cos((g+a)*Math.PI/180);e.style.filter=`brightness(${(c>0?.62+.38*Math.min(1,c*1.4):.5+.12*c).toFixed(2)})`}
+const i=((Math.round(-a/(360/N))%N)+N)%N;if(i!==idx){idx=i;now.innerHTML=`<a href="https://${P[i][2]}" target=_blank rel=noopener>${P[i][1]} ↗</a><span>${P[i][2].replace('www.','')}</span>`}};
+view.onpointerdown=e=>{down=e.clientX;view.setPointerCapture(e.pointerId)};view.onpointermove=e=>{if(down===null)return;v=(e.clientX-down)*.13;a+=v;down=e.clientX};view.onpointerup=view.onpointercancel=()=>down=null;
+view.tabIndex=0;view.onkeydown=e=>{if(e.key==='ArrowLeft')v=5;if(e.key==='ArrowRight')v=-5};
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(view);
+let lt=0;const loop=t=>{const f=Math.min((t-lt)/16.7,4);lt=t;if(seen){if(down===null){a+=v*f;const rest=calm?0:-.09;v+=(rest-v)*Math.min(1,.045*f)}paint()}requestAnimationFrame(loop)};
+build();paint();addEventListener('resize',build);requestAnimationFrame(loop)
+}</script><script src=switch.js></script></body></html>

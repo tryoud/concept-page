@@ -1,0 +1,60 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 1: Flüssiges Bild</title><link rel=stylesheet href=base.css><style>
+@font-face{font-family:F;src:url(fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+body{font-family:F,system-ui,sans-serif;background:#12060f;color:#fff}
+.hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;background:url(../public/about/nikolas-event-1920.webp) 70% 30%/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(canvas){position:relative}
+.top a{font-weight:600}.top .m{font-size:1.5rem;font-weight:800;font-stretch:120%}
+.say{margin:auto 0 0;padding:0 clamp(1.25rem,4vw,3.5rem) 2rem;transition:opacity .5s,transform .7s;pointer-events:none}
+.hero>.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#12060f99,#12060f00 22%,#12060f00 40%,#12060fdd);transition:opacity .5s}
+h1{font-size:clamp(2.7rem,8.6vw,9rem);font-weight:760;font-stretch:118%;letter-spacing:-.045em;line-height:.92}
+.say p{max-width:33rem;margin-top:1.3rem;font-size:1.15rem}
+.hero.site .say{opacity:0;transform:translateY(20px)}.hero.site .veil{opacity:0}
+.names{display:flex;background:#12060f;padding:0 clamp(.5rem,3.2vw,2.8rem) 72px;overflow-x:auto}
+.names button{flex:1 0 auto;padding:1.2rem .8rem;border:0;border-top:3px solid #ffffff30;background:none;text-align:left;font-weight:600;white-space:nowrap}
+.names button[aria-pressed=true]{border-color:#ff4f7b}
+.hero.site .top{background:#12060f}
+.res{padding:clamp(5rem,11vw,10rem) clamp(1.25rem,4vw,3.5rem);display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.big{font-size:clamp(5rem,15vw,15rem);font-stretch:62%;font-weight:800;line-height:.8;letter-spacing:-.04em;color:#ff4f7b;margin-bottom:1.5rem}
+blockquote{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.35}blockquote+p{margin-top:1.2rem}
+.end{background:#ff4f7b;color:#12060f;padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,3.5rem) 9rem}.end h2{font-size:clamp(2.4rem,7vw,7rem);font-stretch:118%;letter-spacing:-.04em}.end a{display:inline-block;margin-top:2rem;font-size:1.3rem;font-weight:700}
+</style></head><body>
+<section class=hero><canvas aria-hidden=true></canvas><div class=veil></div>
+<header class=top><a class=m href=1.html>tryoud</a><div><a href=#ergebnis>Ergebnis</a><a href=#kontakt>Projekt anfragen</a></div></header>
+<div class=say><h1>Websites mit echten Bildern.</h1><p>Ich entwickle deine Website von Hand und fotografiere und filme selbst, was darauf zu sehen ist.</p></div>
+<div class=names role=group aria-label="Bild wechseln"></div></section>
+<section class=res id=ergebnis><div><div class=big>2,0 s</div><p>statt 7,1 Sekunden, bis der Hauptinhalt der HNO-Praxis Frankfurt auf dem Smartphone sichtbar ist.</p></div>
+<div><blockquote>„Was wir besonders zu schätzen wissen, ist, dass Nikolas nicht einfach nur umgesetzt, sondern auch wirklich mitgedacht hat.“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p></div></section>
+<section class=end id=kontakt><h2>Was soll man bei dir sehen?</h2><a href=#kontakt>Projekt anfragen</a></section>
+<script>{
+const P=[['Start','about/nikolas-event-1920'],['HNO-Praxis Frankfurt','work/hnopraxis-1600'],['TUM Management Alumni','work/tum-1600'],['WIRO e.V.','work/wiro-1600'],['Cantero Consulting','work/cantero-1600'],['ExamDraft','work/examdraft-1600']];
+const hero=document.querySelector('.hero'),box=document.querySelector('.names'),cv=document.querySelector('canvas'),gl=cv.getContext('webgl');
+box.innerHTML=P.map((p,i)=>`<button aria-pressed=${!i}>${p[0]}</button>`).join('');
+let cur=0,from=0,t0=-9e9,vis=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=i=>{if(i===cur)return;from=cur;cur=i;t0=performance.now();hero.classList.toggle('site',i>0);[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(!gl)hero.style.backgroundImage=`url(../public/${P[i][1]}.webp)`};
+[...box.children].forEach((b,i)=>b.onclick=()=>go(i));
+if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}'));
+// Ripples follow the pointer; switching pictures melts one into the other
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D a,b;uniform vec2 r,sa,sb;uniform vec3 fa,fb;uniform float t,k;uniform vec4 d[14];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+vec2 cov(vec2 u,vec2 s,vec3 f){float q=(r.x/r.y)/(s.x/s.y);vec2 z=q>1.?vec2(1.,1./q):vec2(q,1.);return (u-f.xy)*z+f.xy;}
+void main(){vec2 u=v,o=vec2(0);float asp=r.x/r.y;
+for(int i=0;i<14;i++){vec2 q=v-d[i].xy;q.x*=asp;float l=length(q),g=d[i].z,w=d[i].w;o-=normalize(q+1e-4)*sin((l-g*.45)*34.)*exp(-pow((l-g*.45)*9.,2.))*w*(1.-g)*.028;}
+float m=n(v*4.+t*.1)*.6+n(v*11.)*.4,e=smoothstep(0.,1.,clamp(k*1.7-m*.7,0.,1.)),w=e*(1.-e)*4.;vec2 j=vec2(m-.5,n(v*5.+9.)-.5)*w*.28;
+vec2 ua=cov(u+o+j,sa,fa),ub=cov(u+o-j,sb,fb);float c=length(o)*1.2;
+vec3 A=vec3(texture2D(a,ua+c*.3).r,texture2D(a,ua).g,texture2D(a,ua-c*.3).b),B=vec3(texture2D(b,ub+c*.3).r,texture2D(b,ub).g,texture2D(b,ub-c*.3).b);
+gl_FragColor=vec4(mix(A,B,e),1);}`));
+gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const u=Object.fromEntries(['a','b','r','sa','sb','fa','fb','t','k','d'].map(x=>[x,gl.getUniformLocation(pr,x)]));
+const T=P.map((p,i)=>{const o={t:gl.createTexture(),s:[1,1],ok:0,f:i?[.5,0,0]:[.7,.3,0]},im=new Image;im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);o.s=[im.width,im.height];o.ok=1};im.src=`../public/${p[1]}.webp`;return o});
+let D=[],last=[0,0];const drop=(x,y,w)=>{D.unshift({x,y,w,t:performance.now()});D.length=Math.min(D.length,14)};
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(Math.hypot(x-last[0],y-last[1])>.035){last=[x,y];if(!calm)drop(x,y,.8)}});
+if(!calm)setInterval(()=>{if(!D.length||performance.now()-D[0].t>2600)drop(.35+Math.random()*.5,.2+Math.random()*.4,.9)},1500);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const draw=now=>{requestAnimationFrame(draw);if(!vis||!T[from].ok||!T[cur].ok)return;const s=Math.min(devicePixelRatio,1.75),W=cv.clientWidth*s|0,H=cv.clientHeight*s|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+const A=T[from],B=T[cur];gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B.t);gl.uniform1i(u.a,0);gl.uniform1i(u.b,1);gl.uniform2f(u.r,W,H);gl.uniform2fv(u.sa,A.s);gl.uniform2fv(u.sb,B.s);gl.uniform3fv(u.fa,A.f);gl.uniform3fv(u.fb,B.f);gl.uniform1f(u.t,now/1e3);gl.uniform1f(u.k,calm?1:Math.min((now-t0)/1500,1));
+const q=new Float32Array(56);D.forEach((d,i)=>{const g=(now-d.t)/1700;q.set([d.x,d.y,Math.min(g,1),g<1?d.w:0],i*4)});gl.uniform4fv(u.d,q);gl.drawArrays(gl.TRIANGLES,0,3)};requestAnimationFrame(draw)}
+}</script><script src=switch.js></script></body></html>

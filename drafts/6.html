@@ -1,0 +1,36 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 6: Sehtest</title><link rel=stylesheet href=base.css><style>@font-face{font-family:F;src:url(fonts/atkinson.woff2);font-weight:200 900}body{font-family:F,system-ui,sans-serif}
+:root{--r:#ff6f5e;--g:#45c08a;--k:#0a0a0a}
+body{background:var(--g);color:var(--k)}
+.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(90deg,var(--r) 40%,var(--g) 40%);overflow:hidden}
+.top a{font-weight:650}.top .m{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
+.split{flex:1;display:grid;grid-template-columns:40% 60%;align-items:center;padding-bottom:84px}
+h1{text-align:center;font-weight:800;line-height:1.02;padding:0 1.5vw}
+h1 span{display:block}h1 span:nth-child(1){font-size:min(13.2vw,30vh);letter-spacing:-.05em;line-height:.86}h1 span:nth-child(2){font-size:min(6.4vw,15vh);letter-spacing:-.035em}h1 span:nth-child(3){font-size:min(3.7vw,8.5vh);letter-spacing:-.02em;margin-top:.1em}h1 span:nth-child(4){font-size:min(2.15vw,5vh);margin-top:.3em}
+.lab{padding:0 clamp(1.25rem,4vw,3.5rem)}
+.shot{position:relative;aspect-ratio:1.6;touch-action:pan-y;cursor:grab;width:min(100%,125vh)}.shot:active{cursor:grabbing}
+.shot>img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.lens{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;border:0;padding:0;background:#fff no-repeat;box-shadow:0 0 0 12px var(--k),0 0 0 15px #fff,0 0 0 17px var(--k);cursor:inherit;touch-action:none}
+.lens::after{content:"";position:absolute;left:50%;top:calc(100% + 15px);width:22px;height:64px;margin-left:-11px;background:var(--k)}
+.note{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;margin-top:1.3rem}.note button{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.say{background:#fff;padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,3.5rem);display:grid;grid-template-columns:40fr 60fr;gap:2rem;align-items:start}
+.say p.a{font-size:clamp(1.2rem,1.7vw,1.6rem);max-width:20em}.say blockquote{font-size:clamp(1.5rem,3vw,2.9rem);line-height:1.18;letter-spacing:-.02em;font-weight:600}.say blockquote+p{margin-top:1.4rem}
+.end{background:var(--k);color:#fff;text-align:center;padding:clamp(4rem,9vw,8rem) 1.25rem 10rem}.end h2{font-size:clamp(2.6rem,8vw,7.5rem);font-weight:800;letter-spacing:-.045em}.end p{font-size:clamp(1.2rem,2.4vw,2.1rem);margin:.8rem 0 2.2rem}.end a{display:inline-block;background:var(--g);color:var(--k);font-weight:750;padding:1.1rem 1.7rem;text-decoration:none}
+@media(max-width:800px){.hero{background:linear-gradient(var(--r) 52%,var(--g) 52%)}.split{grid-template-columns:100%;gap:3.5rem;align-content:space-around}h1 span:nth-child(1){font-size:31vw}h1 span:nth-child(2){font-size:14.5vw}h1 span:nth-child(3){font-size:8.4vw}h1 span:nth-child(4){font-size:5.4vw}.say{grid-template-columns:100%}.lens::after{height:34px}.note{margin-top:3.6rem}}
+</style></head><body>
+<section class=hero><header class=top><a class=m href=6.html>tryoud</a><div><a href=#stimme>Kundenstimme</a><a href=#kontakt>Projekt anfragen</a></div></header>
+<div class=split><h1><span>Sieht</span><span>man online,</span><span>wie gut deine Praxis</span><span>wirklich ist?</span></h1>
+<div class=lab><div class=shot><img src=../public/work/hno-praxis/start-desktop-alt-1600.webp alt="Alte Website der HNO-Praxis Frankfurt" draggable=false><button class=lens aria-label="Linse über der alten Website. Mit den Pfeiltasten bewegen, sie zeigt die neue Website."></button></div>
+<div class=note><span>Zieh die Linse: außen die alte Website, innen die neue.</span><button id=all aria-pressed=false>Ganz scharf stellen</button></div></div></div></section>
+<section class=say id=stimme><p class=a>HNO-Praxis Frankfurt. Neu gestaltet und von Hand entwickelt, mit eigenem Bereich je Ärztin und Terminbuchung über Doctolib.</p><div><blockquote>„Was wir besonders zu schätzen wissen, ist, dass Nikolas nicht einfach nur umgesetzt, sondern auch wirklich mitgedacht hat.“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p></div></section>
+<section class=end id=kontakt><h2>Zeit für einen Sehtest?</h2><p>30 Minuten, kostenlos. Wir schauen uns deine Website gemeinsam an.</p><a href=#kontakt>Erstgespräch vereinbaren</a></section>
+<script>{
+const s=document.querySelector('.shot'),l=document.querySelector('.lens'),b=document.querySelector('#all'),Z=1.18,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let x=.3,y=.42,d=.36,full=false,drag=false,touched=false;l.style.backgroundImage='url(../public/work/hno-praxis/start-desktop-neu-1600.webp)';
+const draw=()=>{const w=s.clientWidth,h=s.clientHeight,D=d*w,z=1+(Z-1)*Math.max(0,1-(d-.36));l.style.setProperty('--d',D+'px');l.style.transform=`translate(${x*w}px,${y*h}px)`;l.style.backgroundSize=`${w*z}px ${h*z}px`;l.style.backgroundPosition=`${D/2-x*w*z}px ${D/2-y*h*z}px`};
+const tween=(ms,f)=>{const t=performance.now(),g=n=>{const k=Math.min(1,(n-t)/ms);f(k<.5?4*k**3:1-(-2*k+2)**3/2);draw();if(k<1)requestAnimationFrame(g)};requestAnimationFrame(g)};
+const at=e=>{const r=s.getBoundingClientRect();x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));draw()};
+s.onpointerdown=e=>{if(full)return;touched=drag=true;s.setPointerCapture(e.pointerId);at(e)};s.onpointermove=e=>{if(drag)at(e)};s.onpointerup=s.onpointercancel=()=>drag=false;
+l.onkeydown=e=>{const m={ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,-.06],ArrowDown:[0,.06]}[e.key];if(!m||full)return;e.preventDefault();touched=true;x=Math.min(1,Math.max(0,x+m[0]));y=Math.min(1,Math.max(0,y+m[1]));draw()};
+b.onclick=()=>{touched=true;full=!full;b.setAttribute('aria-pressed',full);b.textContent=full?'Zurück zur Linse':'Ganz scharf stellen';const a=[x,y,d],to=full?[.5,.5,1.24]:[.5,.42,.36];s.style.overflow='hidden';tween(calm?1:900,k=>{[x,y,d]=a.map((v,i)=>v+(to[i]-v)*k);if(k===1&&!full)s.style.overflow=''})};
+draw();addEventListener('resize',draw);if(!calm)setTimeout(()=>{if(!touched)tween(2200,k=>{if(!touched)x=.3+.38*k})},700);else x=.6,draw()
+}</script><script src=switch.js></script></body></html>

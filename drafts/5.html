@@ -1,0 +1,45 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 5: Tageslicht</title><link rel=stylesheet href=base.css><style>
+@font-face{font-family:F;src:url(fonts/hanken.woff2);font-weight:100 900}
+body{font-family:F,system-ui,sans-serif;background:#e4e7e3;color:#20302c}
+.top a{font-weight:500}.top .m{font-size:1.5rem;font-weight:650;letter-spacing:-.03em}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:#eceeea}
+#sun{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none;z-index:4}
+.in{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,6rem);align-items:center;padding:1rem clamp(1.25rem,4vw,3.5rem) 90px}
+h1{font-weight:300;font-size:clamp(2.7rem,5.4vw,5.8rem);letter-spacing:-.045em;line-height:1.02}
+.in p{margin:1.6rem 0 2rem;font-size:1.2rem;max-width:29rem}
+.btn{display:inline-block;background:#20302c;color:#fff;padding:1.05rem 1.7rem;border-radius:3px;text-decoration:none;font-weight:550}
+.frame{padding:clamp(8px,1vw,14px);background:#fbfbf9;box-shadow:0 2px 3px #20302c30,18px 34px 50px -12px #20302c66}
+.frame+small{display:block;margin-top:1.4rem;font-size:.95rem}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,3.5rem);background:#20302c;color:#eef2ee}.nums b{display:block;font-weight:250;font-size:clamp(3rem,7.6vw,8rem);letter-spacing:-.06em;line-height:1.1;white-space:nowrap}
+.q{padding:clamp(4rem,10vw,10rem) clamp(1.25rem,4vw,3.5rem);background:#fbfbf9}.q blockquote{font-weight:300;font-size:clamp(1.6rem,3.6vw,3.6rem);letter-spacing:-.03em;line-height:1.18;max-width:23em}.q p{margin-top:1.6rem}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem);padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,3.5rem)}.works a{text-decoration:none;font-weight:550}.works .frame{margin-bottom:1.6rem;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.works a:hover .frame{transform:translateY(-8px)}
+.end{padding:0 clamp(1.25rem,4vw,3.5rem) 10rem}.end h2{font-weight:300;font-size:clamp(2.2rem,5vw,5rem);letter-spacing:-.04em;margin-bottom:2rem}
+@media(max-width:800px){.in,.nums,.works{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class=hero><canvas id=sun aria-hidden=true></canvas><header class=top><a class=m href=5.html>tryoud</a><div><a href=#arbeiten>Arbeiten</a><a href=#kontakt>Projekt anfragen</a></div></header>
+<div class=in><div><h1>Eine Website, in der man gern ankommt.</h1><p>Für Praxen und Unternehmen, bei denen Vertrauen zählt. In Ruhe gestaltet, von Hand entwickelt.</p><a class=btn href=#kontakt>Kostenloses Erstgespräch</a></div>
+<div><div class=frame><img src=../public/work/hnopraxis-1600.webp width=1600 height=1000 style="height:auto" alt="Startseite der HNO-Praxis Frankfurt"></div><small>HNO-Praxis Frankfurt</small></div></div></section>
+<section class=nums><div><b>2,0 s</b>bis zum Hauptinhalt, vorher 7,1 s</div><div><b>98</b>von 100 Punkten bei Lighthouse, vorher 72</div><div><b>232 KB</b>Startseite, vorher 1,1 MB</div></section>
+<section class=q><blockquote>„Der gesamte Kontakt war unkompliziert, herzlich und absolut zuverlässig.“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p></section>
+<section class=works id=arbeiten><a href=https://tum-management-alumni.de><div class=frame><img src=../public/work/tum-800.webp alt=""></div>TUM Management Alumni</a><a href=https://www.wiro-alumni.de><div class=frame><img src=../public/work/wiro-800.webp alt=""></div>WIRO e.V.</a><a href=https://www.cantero-consulting.de><div class=frame><img src=../public/work/cantero-800.webp alt=""></div>Cantero Consulting</a></section>
+<section class=end id=kontakt><h2>Lass uns in Ruhe reden.</h2><a class=btn href=#kontakt>Termin vereinbaren</a></section>
+<script>{
+const cv=document.querySelector('#sun'),gl=cv.getContext('webgl');if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}'));
+// Sunlight through a window with a tree outside, cast onto the wall
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform vec2 r,m;uniform float t;
+mat2 R(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+float leaf(vec2 p,float z){vec2 i=floor(p),f=fract(p)-.5;float s=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);float k=h(i+g);vec2 q=f-g-(vec2(k,h(i+g+7.))-.5)*.8;q=R(k*6.28+sin(t*.7+k*9.)*.22)*q;q.x*=2.7;q.y+=q.x*q.x*.5;s=max(s,(1.-smoothstep(.42-z,.42+z,length(q)))*step(.3,k));}return s;}
+float pane(vec2 p,float s){vec2 a=abs(p)-vec2(.5,.62);float o=1.-smoothstep(-s,s,max(a.x,a.y));float b=smoothstep(.018-s*.5,.018+s,abs(p.x))*smoothstep(.018-s*.5,.018+s,abs(p.y-.12));return o*b;}
+void main(){vec2 p=v-.5;p.x*=r.x/r.y;p-=vec2(.12,0.)+m*vec2(.16,.1);p=R(-.2+m.x*.12)*p;p.x+=p.y*.42;float s=.016+.03*clamp(.5-p.y,0.,1.);
+float w=max(pane((p-vec2(-.38,0))*.78,s),pane((p-vec2(1.02,0))*.78,s));
+vec2 q=p+vec2(sin(t*.35)*.02,cos(t*.3)*.012);float mask=smoothstep(-.35,.6,p.x*.5+p.y+.18+.25*sin(p.x*3.));
+float l=max(leaf(q*5.2,.13),leaf(R(.8)*q*7.6+3.,.2)*.75)*mask;float light=w*(1.-l*.82);
+vec3 shade=vec3(.70,.755,.775),sun=vec3(1.,.997,.972);gl_FragColor=vec4(mix(shade,sun,light),1);}`));
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const u=x=>gl.getUniformLocation(pr,x),r=u('r'),t=u('t'),m=u('m');let x=0,y=0,X=0,Y=0,vis=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',e=>{X=e.clientX/innerWidth-.5;Y=.5-e.clientY/innerHeight});new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+const draw=n=>{if(vis){const W=cv.clientWidth*.75|0,H=cv.clientHeight*.75|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}x+=(X-x)*.04;y+=(Y-y)*.04;gl.uniform2f(r,W,H);gl.uniform2f(m,calm?0:x,calm?0:y);gl.uniform1f(t,calm?1:n/1e3);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+}</script><script src=switch.js></script></body></html>

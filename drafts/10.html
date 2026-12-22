@@ -1,0 +1,43 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 10: Pixel</title><link rel=stylesheet href=base.css><style>@font-face{font-family:F;src:url(fonts/host.woff2);font-weight:200 900}body{font-family:F,system-ui,sans-serif}
+:root{--p:#d9d2fb;--k:#1d1147}
+body{background:var(--p);color:var(--k)}
+.top a{font-weight:600}.top .m{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
+.hero{position:relative;height:100svh;min-height:660px;display:flex;flex-direction:column;overflow:hidden}.hero>*{position:relative;z-index:2}.hero>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.g{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:0 clamp(1.25rem,4vw,3.5rem) 84px}
+h1{font-size:clamp(2.6rem,min(5.6vw,11vh),6rem);font-weight:700;letter-spacing:-.05em;line-height:.96}.g p{font-size:1.12rem;margin:1.3rem 0 1.8rem;max-width:25rem}
+.slot{aspect-ratio:1.6;width:100%;max-height:100%;background:center/cover}
+.pick{display:flex;flex-direction:column;align-items:flex-start}.pick button{background:none;border:0;padding:.28rem 0;font-size:1.12rem;font-weight:500;text-align:left}.pick button[aria-pressed=true]{font-weight:750;text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.25em}
+.two{background:var(--k);color:#fff;padding:clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,3.5rem)}.two blockquote{font-size:clamp(1.6rem,3.9vw,4rem);letter-spacing:-.035em;line-height:1.12;font-weight:600;max-width:22em}.two p{margin-top:1.6rem}
+.end{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,3.5rem) 10rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:end}.end h2{font-size:clamp(2.3rem,6vw,6.4rem);letter-spacing:-.05em;max-width:10em}.end a{background:var(--k);color:#fff;text-decoration:none;font-weight:650;padding:1.1rem 1.7rem}
+@media(max-width:800px){.g{grid-template-columns:100%;align-content:start;gap:1.4rem;padding-top:.4rem}.g p{margin:.8rem 0 1rem}.slot{grid-row:1}.pick{flex-flow:wrap;gap:0 1.1rem}.pick button{font-size:1rem}}
+</style></head><body>
+<section class=hero><canvas aria-hidden=true></canvas><header class=top><a class=m href=10.html>tryoud</a><div><a href=#stimme>Kundenstimme</a><a href=#kontakt>Projekt anfragen</a></div></header>
+<div class=g><div><h1>Jeder Pixel hat einen Grund.</h1><p>Ich setze deine Website Stück für Stück zusammen, statt eine Vorlage auszufüllen.</p><div class=pick role=group aria-label="Projekt zeigen"></div></div><div class=slot role=img></div></div></section>
+<section class=two id=stimme><blockquote>„Auf wichtige Details, rechtliche Vorgaben und sogar Fehler unsererseits wurden wir aufmerksam gemacht – und das immer auf eine sehr nette und freundliche Art.“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p></section>
+<section class=end id=kontakt><h2>Woraus besteht deine Website?</h2><a href=#kontakt>Projekt anfragen</a></section>
+<script>{
+const P=[['Nikolas bei der Arbeit','about/nikolas-event-1920'],['HNO-Praxis Frankfurt','work/hnopraxis-1600'],['TUM Management Alumni','work/tum-1600'],['WIRO e.V.','work/wiro-1600'],['Cantero Consulting','work/cantero-1600'],['ExamDraft','work/examdraft-1600']];
+const cv=document.querySelector('canvas'),hero=document.querySelector('.hero'),slot=document.querySelector('.slot'),box=document.querySelector('.pick'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+box.innerHTML=P.map((p,i)=>`<button aria-pressed=${!i}>${p[0]}</button>`).join('');let cur=0,from=0,t0=null,intro=1,user=false,vis=true;
+const mark=()=>{[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));slot.setAttribute('aria-label',P[cur][0]);if(!gl)slot.style.backgroundImage=`url(../public/${P[cur][1]}.webp)`};mark();
+const go=i=>{if(i===cur)return;from=cur;cur=i;intro=0;t0=performance.now();mark()};[...box.children].forEach((b,i)=>b.onclick=()=>{user=true;go(i)});
+if(gl){const NX=224,NY=140,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+// Each point is one tile of the picture. It carries its own detail, so the settled image is sharp.
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec2 c;uniform vec2 r,m;uniform vec4 s;uniform float k,intro,t;varying vec2 u;varying float e,z;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+void main(){u=c;float a=h(c*91.7),b=h(c*57.3+4.),d=a*.45+.55*(intro>.5?1.-c.y:c.x);e=clamp(k*1.9-d*.9,0.,1.);e=e*e*(3.-2.*e);float f=intro>.5?1.-e:sin(e*3.14159);
+vec2 p=s.xy+c*s.zw;float g=a*6.283+c.y*5.;vec2 fly=vec2(cos(g),sin(g))*(.12+.5*b)*r.x*.55;fly.x-=r.x*.18*b;fly+=vec2(sin(c.y*9.+t),cos(c.x*8.+t))*40.;p+=fly*f;
+vec2 q=p-m;float l=length(q),w=s.z*.075;float push=(1.-smoothstep(0.,w,l))*w*.55;p+=normalize(q+1e-3)*push*(.5+a);
+z=max(f,push/w);float size=s.z/${NX}.;gl_PointSize=ceil(size+1.)*mix(1.,.35+b*.8,min(1.,z*1.6));gl_Position=vec4(p/r*2.-1.,0,1);gl_Position.y*=-1.;}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;varying float e,z;uniform sampler2D A,B;uniform vec2 sa,sb;uniform float cell;
+vec2 cov(vec2 v,vec2 s){float q=1.6/(s.x/s.y);vec2 y=q>1.?vec2(1.,1./q):vec2(q,1.);vec2 f=vec2(.68,.25);return (v-f)*y+f;}
+void main(){vec2 v=u+(gl_PointCoord-.5)*vec2(1./${NX}.,1./${NY}.)*cell;gl_FragColor=vec4(mix(texture2D(A,cov(v,sa)).rgb,texture2D(B,cov(v,sb)).rgb,step(.5,e)),1);}`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(pr));gl.useProgram(pr);const pts=new Float32Array(NX*NY*2);for(let i=0;i<NX*NY;i++){pts[i*2]=(i%NX+.5)/NX;pts[i*2+1]=(Math.floor(i/NX)+.5)/NY}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'c');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const u=Object.fromEntries(['r','m','s','k','intro','t','A','B','sa','sb','cell'].map(x=>[x,gl.getUniformLocation(pr,x)]));gl.clearColor(0,0,0,0);
+const T=P.map(p=>{const o={t:gl.createTexture(),s:[1,1],ok:false},im=new Image;im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);o.s=[im.width,im.height];o.ok=true};im.src=`../public/${p[1]}.webp`;return o});
+let M=[-9e3,-9e3],G=[-9e3,-9e3];hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();G=[e.clientX-b.left,e.clientY-b.top];if(M[0]<-1e3)M=[...G]});hero.addEventListener('pointerleave',()=>M=G=[-9e3,-9e3]);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const draw=n=>{requestAnimationFrame(draw);if(!vis||!T[from].ok||!T[cur].ok)return;if(t0===null){t0=n;if(!calm)setTimeout(()=>{if(!user)go(1)},4600)}
+const D=Math.min(devicePixelRatio,2),W=cv.clientWidth*D|0,H=cv.clientHeight*D|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}gl.clear(gl.COLOR_BUFFER_BIT);M=M.map((v,i)=>v+(G[i]-v)*.2);
+const a=hero.getBoundingClientRect(),b=slot.getBoundingClientRect(),sz=b.width*D/NX;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T[from].t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,T[cur].t);gl.uniform1i(u.A,0);gl.uniform1i(u.B,1);gl.uniform2fv(u.sa,T[from].s);gl.uniform2fv(u.sb,T[cur].s);gl.uniform2f(u.r,W,H);gl.uniform2f(u.m,(calm?-9e3:M[0])*D,M[1]*D);gl.uniform4f(u.s,(b.left-a.left)*D,(b.top-a.top)*D,b.width*D,b.height*D);gl.uniform1f(u.cell,Math.ceil(sz+1)/sz);gl.uniform1f(u.intro,intro);gl.uniform1f(u.t,n/1e3);gl.uniform1f(u.k,calm?1:Math.min((n-t0)/(intro?2600:2000),1));gl.drawArrays(gl.POINTS,0,NX*NY)};requestAnimationFrame(draw)}
+}</script><script src=switch.js></script></body></html>
