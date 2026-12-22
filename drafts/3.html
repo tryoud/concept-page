@@ -1,0 +1,43 @@
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content=noindex><title>Entwurf 3: Bauplan</title><link rel=stylesheet href=base.css><style>
+@font-face{font-family:F;src:url(fonts/geologica.woff2);font-weight:100 900}
+body{font-family:F,system-ui,sans-serif;background:#1436d6;color:#fff}
+.top{position:absolute;inset:0 0 auto;z-index:5}.top a{font-weight:600}.top .m{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
+.track{height:480vh}.stage{--l:0;--p:0;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background-color:color-mix(in srgb,#1436d6 calc(100% - var(--l)*100%),#fff);color:color-mix(in srgb,#fff calc(100% - var(--l)*100%),#0b1650);background-image:linear-gradient(#ffffff16 1px,transparent 1px),linear-gradient(90deg,#ffffff16 1px,transparent 1px);background-size:48px 48px}
+.txt{position:absolute;left:clamp(1.25rem,4vw,3.5rem);top:50%;width:min(31rem,36vw);transform:translateY(-50%);z-index:3}
+.step{position:absolute;top:0;left:0;right:0;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.step.on{opacity:1;visibility:visible}
+h1,h2{font-weight:750;letter-spacing:-.045em;font-size:clamp(2.1rem,4.3vw,4.7rem);line-height:1}.step p{margin-top:1.2rem;font-size:1.12rem;max-width:27rem}
+.scene{position:absolute;right:4vw;top:50%;width:56vw;aspect-ratio:1.6;perspective:2200px;translate:0 -50%}
+.page{position:absolute;inset:0;transform-style:preserve-3d}
+.plate,.lay{position:absolute}.plate{inset:0;border:2px solid #fff;background:#1436d6}
+.lay{background-image:url(../public/work/hnopraxis-1600.webp);background-repeat:no-repeat;box-shadow:0 0 0 1px #0b165020,0 18px 40px #0003}
+.lay::after{content:"";position:absolute;inset:0;background:#1436d6;border:2px solid #fff;opacity:var(--w,1)}
+.lay b{position:absolute;left:10px;top:8px;z-index:1;opacity:var(--w,1);font-size:clamp(11px,1vw,16px);line-height:1.2}
+.lay u{position:absolute}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:currentColor;width:calc(var(--p)*100%)}
+.end{background:#fff;color:#0b1650;padding:clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,3.5rem) 10rem}.end blockquote{font-size:clamp(1.4rem,2.8vw,2.7rem);line-height:1.25;letter-spacing:-.025em;max-width:28em}.end p{margin:1.5rem 0 4rem}.btn{display:inline-block;background:#1436d6;color:#fff;padding:1.1rem 1.7rem;text-decoration:none;font-weight:650;border-radius:4px}
+@media(max-width:800px){.scene{width:88vw;right:6vw;top:67%}.txt{top:27%;width:auto;right:1.25rem}}
+</style></head><body>
+<section class=track><div class=stage><header class=top><a class=m href=3.html>tryoud</a><div><a href=#kontakt>Projekt anfragen</a></div></header><div class=txt>
+<div class=step><h1>So entsteht eine Website.</h1><p>Am Beispiel der HNO-Praxis Frankfurt. Scroll, und sie baut sich vor dir auf.</p></div>
+<div class=step><h2>Erst der Plan.</h2><p>Was suchen Patienten zuerst? Daraus wird die Struktur, mit einem eigenen Bereich je Ärztin.</p></div>
+<div class=step><h2>Dann der Inhalt.</h2><p>Bilder, Texte und Gestaltung, zugeschnitten auf genau diese Praxis.</p></div>
+<div class=step><h2>Dann die Technik.</h2><p>Online-Termine über Doctolib, mit einem Klick erreichbar.</p></div>
+<div class=step><h2>Fertig. In 2,0 statt 7,1 Sekunden sichtbar.</h2><p>Gemessen mit Lighthouse, Smartphone-Profil.</p></div>
+</div><div class=scene aria-hidden=true><div class=page><div class=plate></div></div></div><div class=bar></div></div></section>
+<section class=end id=kontakt><blockquote>„Auf wichtige Details, rechtliche Vorgaben und sogar Fehler unsererseits wurden wir aufmerksam gemacht – und das immer auf eine sehr nette und freundliche Art.“</blockquote><p>Dr. med. Lara Pfisterer, HNO-Praxis Frankfurt</p><a class=btn href=#kontakt>Deine Website planen</a></section>
+<script>{
+// x, y, w, h in % of the screenshot, z = height when exploded, a = when it fills with content
+const L=[['Kopfzeile',0,0,100,13.4,70,.36],['Ärztinnen',0,13.4,100,50.2,40,.4],['Begrüßung',0,63.6,100,36.4,70,.44],['Dr. Baur',12.3,18,36.8,40.9,170,.46],['Dr. Pfisterer',50.8,18,36.9,40.9,170,.5],['Termin',74.8,6.5,13,4.9,250,.62],['Doctolib',92.9,22.2,7.1,12.2,250,.66]];
+// Blank the spots whose content floats on a higher layer
+const HOLES={'Kopfzeile':[[74.6,48,13.4,38,'#fff']],'Ärztinnen':[[12.1,8.8,37.2,82.4,'#ebe4df'],[50.6,8.8,37.3,82.4,'#ebe4df'],[92.8,17.3,7.2,24.8,'#ebe4df']]};
+const pg=document.querySelector('.page'),tr=document.querySelector('.track'),st=document.querySelector('.stage'),steps=[...document.querySelectorAll('.step')];
+const E=L.map(([n,x,y,w,h])=>{const e=document.createElement('div');e.className='lay';e.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-size:${1e4/w}% ${1e4/h}%;background-position:${w<100?x/(100-w)*100:0}% ${y/(100-h)*100}%`;e.innerHTML=`<b>${n}</b>`+(HOLES[n]||[]).map(([l,t,a,b,c])=>`<u style="left:${l}%;top:${t}%;width:${a}%;height:${b}%;background:${c}"></u>`).join('');pg.append(e);return e});
+const c=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};let s=0,want=0;
+const read=()=>{const r=tr.getBoundingClientRect();want=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const draw=()=>{const open=.35+.65*c(s,.02,.25),flat=c(s,.72,.93),o=open*(1-flat),k=innerWidth<800?.45:1;
+pg.style.transform=`rotateX(${52*(1-flat)}deg) rotateZ(${-34*(1-flat)}deg) scale(${.74+.26*flat})`;
+E.forEach((e,i)=>{e.style.transform=`translateZ(${(L[i][5]*o*k+i*.6+1).toFixed(1)}px)`;e.style.setProperty('--w',1-c(s,L[i][6],L[i][6]+.1))});
+st.style.setProperty('--l',c(s,.8,.93));st.style.setProperty('--p',s);const i=s<.12?0:s<.36?1:s<.58?2:s<.8?3:4;steps.forEach((e,j)=>e.classList.toggle('on',i===j))};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;const loop=()=>{read();const d=want-s;if(Math.abs(d)>.0002){s+=calm?d:d*.14;draw()}requestAnimationFrame(loop)};read();draw();addEventListener('resize',draw);loop()
+}</script><script src=switch.js></script></body></html>

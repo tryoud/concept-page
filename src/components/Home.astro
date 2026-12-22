@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../i18n';
+import site from '../../content/site.json';
+import Layout from '../layouts/Layout.astro';
+import Navigation from './Navigation.astro';
+import Hero from './sections/Hero.astro';
+import Process from './sections/Process.astro';
+import Services from './sections/Services.astro';
+import Work from './sections/Work.astro';
+import Testimonials from './sections/Testimonials.astro';
+import About from './sections/About.astro';
+import Comparison from './sections/Comparison.astro';
+import Faq from './sections/Faq.astro';
+import Contact from './sections/Contact.astro';
+import Footer from './sections/Footer.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { title, description } = site[lang].meta;
+---
+
+<Layout {title} {description} {lang} path="/">
+  <Navigation {lang} />
+  <main>
+    <Hero {lang} />
+    <Process {lang} />
+    <Services {lang} />
+    <Work {lang} />
+    <Testimonials {lang} />
+    <About {lang} />
+    <Comparison {lang} />
+    <Faq {lang} />
+    <Contact {lang} />
+  </main>
+  <Footer {lang} />
+  <script>import '../scripts/home.js';</script>
+</Layout>

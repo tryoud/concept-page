@@ -1,32 +1,30 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
-import '../styles/global.css'
-/* Latin subsets are what every German/English page needs; preloading them lets
-   the text render in the right font on first paint instead of swapping later. */
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { url, type Lang } from '../i18n';
+/* Self-hosted subsets of Roboto Flex; preloaded so text does not swap late */
+import textFont from '../assets/fonts/flex-text.woff2?url';
+import displayFont from '../assets/fonts/flex-display.woff2?url';
 
 interface Props {
   title: string;
-  description?: string;
-  lang?: string;
+  description: string;
+  lang: Lang;
   ogImage?: string;
-  canonical?: string;
+  /** German path of the page; leave out if there is no counterpart in the other language */
+  path?: string;
 }
 
 const {
   title,
-  description = 'tryoud - maßgeschneiderte Websites für mittelständische Unternehmen, von Hand entwickelt statt Baukasten. Dazu Foto, Video und Drohnenaufnahmen aus einer Hand.',
-  lang = 'de',
-  ogImage = '/og/og-tryoud.png',
-  canonical,
+  description,
+  lang,
+  ogImage = '/og/websites-nach-mass.png',
+  path,
 } = Astro.props;
 
 const siteUrl = 'https://tryoud.com';
 
-/* Starting prices, mirrored from Services.astro. Structured data must match the
+/* Starting prices, mirrored from Services.astro and faq.json. Structured data must match the
    prices a visitor actually sees, so these three places move together. */
 const offers = [
   { price: '990', de: 'Landing Page', en: 'Landing page' },
@@ -34,30 +32,43 @@ const offers = [
   { price: '850', de: 'Foto & Video', en: 'Photo & Video' },
   { price: '590', de: 'Drohne & Aerial', en: 'Drone & Aerial' },
 ];
-const fullCanonical = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
+const fullCanonical = `${siteUrl}${path ? url(lang, path) : Astro.url.pathname}`;
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 ---
 
 <!doctype html>
-<html lang={lang} class="dark" data-reduced-motion="false">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#050506" />
+		<meta name="theme-color" content="#0a1445" />
 
-		<!-- Set before first paint so scroll-reveal only hides content when JS can bring it back -->
 		<script is:inline>document.documentElement.classList.add('js');</script>
+		{path && (
+			<script is:inline define:vars={{ lang, other: url(lang === 'en' ? 'de' : 'en', path) }}>
+				// ?lang= links from the old site, and visitors who chose the other language before
+				try {
+					const asked = new URLSearchParams(location.search).get('lang');
+					if (asked === 'de' || asked === 'en') localStorage.setItem('site-language', asked);
+					const want = localStorage.getItem('site-language');
+					if ((want === 'de' || want === 'en') && want !== lang && (asked || lang === 'de')) location.replace(other + location.hash);
+				} catch {}
+			</script>
+		)}
 
-		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href={groteskLatin} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
     <meta name="description" content={description} />
     
     <!-- Canonical -->
     <link rel="canonical" href={fullCanonical} />
+    {path && <link rel="alternate" hreflang="de" href={siteUrl + url('de', path)} />}
+    {path && <link rel="alternate" hreflang="en" href={siteUrl + url('en', path)} />}
+    {path && <link rel="alternate" hreflang="x-default" href={siteUrl + url('de', path)} />}
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -93,7 +104,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}
       name: "tryoud",
       url: siteUrl,
       image: fullOgImage,
-      description: "Webdesign, Webentwicklung und Content-Produktion (Foto, Video, Drohne) für mittelständische Unternehmen.",
+      description: "Webdesign, Webentwicklung und Content-Produktion (Foto, Video, Drohne) für Praxen, Vereine und Unternehmen.",
       founder: { "@type": "Person", name: "Nikolas Maerker" },
       areaServed: "DE",
       email: "nikolas.maerker@gmail.com",
@@ -116,28 +127,8 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}
       }
     })} />
     
-    <ClientRouter />
 	</head>
-	<body class="bg-[#050506] text-zinc-100 antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
-
+	<body>
 		<slot />
-
-		<script>
-      document.addEventListener('astro:page-load', () => {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.documentElement.setAttribute('data-reduced-motion', String(prefersReducedMotion));
-      });
-		</script>
 	</body>
 </html>
-
-<style is:global>
-  /* Reduced motion: disable animations globally */
-  html[data-reduced-motion="true"] *,
-  html[data-reduced-motion="true"] *::before,
-  html[data-reduced-motion="true"] *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-</style>

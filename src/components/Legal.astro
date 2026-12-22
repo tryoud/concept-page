@@ -1,0 +1,21 @@
+---
+/* Shell for the imprint and the privacy policy */
+import { pick, url, type Lang } from '../i18n';
+import site from '../../content/site.json';
+import Layout from '../layouts/Layout.astro';
+import Navigation from './Navigation.astro';
+import Footer from './sections/Footer.astro';
+interface Props { lang: Lang; path: string; title: string }
+const { lang, path, title } = Astro.props;
+const t = pick(lang);
+---
+
+<Layout title={`${title} | Nikolas Maerker`} description={site[lang].meta.description} {lang} {path}>
+  <Navigation {lang} {path} solid />
+  <main class="legal">
+    <h1>{title}</h1>
+    <slot />
+    <a class="link" href={url(lang)}>{t('Zurück zur Startseite', 'Back to home')}</a>
+  </main>
+  <Footer {lang} />
+</Layout>

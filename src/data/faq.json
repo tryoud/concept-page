@@ -1,0 +1,38 @@
+[
+  {
+    "q": "Was kostet eine Website?",
+    "a": "Das hängt vom Umfang ab. Eine Landing Page startet bei 990 €, ein Komplettauftritt bei 3.500 €. Separat dazu: Foto- und Videoproduktionen ab 850 €, Drohnenaufnahmen ab 590 €. Nach dem Erstgespräch bekommst du ein Festpreis-Angebot - es wird also nicht teurer als vereinbart.",
+    "qEn": "What does a website cost?",
+    "aEn": "It depends on scope. A landing page starts at €990, a complete website at €3,500. Separately: photo and video production from €850, drone footage from €590. After the first call you get a fixed-price quote - so it never ends up costing more than agreed."
+  },
+  {
+    "q": "Wie lange dauert ein Projekt?",
+    "a": "Typischerweise ist deine Website in 1 bis 2 Wochen live, eine große Unternehmensseite in 2 bis 4 Wochen. Der größte Faktor bist meist du selbst: Wie schnell Texte, Freigaben und Zugänge kommen, bestimmt das Tempo.",
+    "qEn": "How long does a project take?",
+    "aEn": "Your website is typically live in 1 to 2 weeks, a large company site in 2 to 4 weeks. The biggest factor is usually you: how fast copy, approvals, and access credentials arrive sets the pace."
+  },
+  {
+    "q": "Kann ich die Website danach selbst pflegen?",
+    "a": "Ja. Bei WordPress ändert dein Team Inhalte direkt über das gewohnte Backend. Bei statischen Seiten richte ich dir auf Wunsch einen einfachen Editor ein. Oder ich übernehme die Pflege für dich.",
+    "qEn": "Can I maintain the site myself afterwards?",
+    "aEn": "Yes. With WordPress, your team changes content directly in the familiar backend. For static sites, I can set up a simple editor on request. Or I take care of the maintenance for you."
+  },
+  {
+    "q": "Brauche ich eigene Fotos und Videos?",
+    "a": "Nicht zwingend, aber sie machen den Unterschied, weil deine Website dann dein echtes Unternehmen zeigt. Im Website-Preis sind Aufnahmen nicht enthalten. Foto, Video und Drohne biete ich als eigene Leistung mit eigenem Angebot an, mit oder ohne Website.",
+    "qEn": "Do I need my own photos and videos?",
+    "aEn": "Not strictly, but they make the difference, because your website then shows your actual company. Shoots are not included in the website price. I offer photo, video and drone work as a separate service with its own quote, with or without a website."
+  },
+  {
+    "q": "Arbeitest du auch an bestehenden Websites?",
+    "a": "Ja. Relaunches sind ein großer Teil meiner Arbeit - die Alumni-Plattform der TUM School of Management ist ein Beispiel dafür. Ob Relaunch oder Neubau günstiger ist, klären wir im Erstgespräch ehrlich.",
+    "qEn": "Do you work on existing websites too?",
+    "aEn": "Yes. Relaunches are a big part of my work - the alumni platform of the TUM School of Management is one example. Whether a relaunch or a rebuild makes more sense, we assess honestly in the first call."
+  },
+  {
+    "q": "Was passiert nach dem Launch?",
+    "a": "Du bekommst alle Zugänge und eine Übergabe. Danach kannst du selbst weitermachen oder mich für Pflege, Weiterentwicklung und Content-Nachschub weiter buchen - ohne Knebelvertrag.",
+    "qEn": "What happens after launch?",
+    "aEn": "You get all credentials and a proper hand-over. From there you can continue on your own or keep me booked for maintenance, further development, and new content - with no lock-in contract."
+  }
+]

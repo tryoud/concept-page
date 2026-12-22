@@ -1,0 +1,23 @@
+---
+import { pick, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+
+const reasons = [
+  [t('Eigenes Design', 'Your own design'), t('Auf dein Angebot und deine Zielgruppe zugeschnitten, statt ein Template zu füllen.', 'Cut to fit your offer and your audience instead of filling in a template.')],
+  [t('Echte Bilder', 'Real pictures'), t('Mit deinen eigenen Aufnahmen statt Stockfotos. Neue kannst du bei mir separat buchen.', 'With your own pictures instead of stock photos. You can book new ones with me separately.')],
+  [t('Schlanke Technik', 'Lean technology'), t('Schnell und schlank gebaut, ohne unnötige Plugins.', 'Built fast and lean, without unnecessary plugins.')],
+  [t('Direkter Draht', 'Direct line'), t('Du sprichst mit der Person, die umsetzt, nicht mit einem Ticket-System.', 'You talk to the person who builds it, not to a ticket system.')],
+];
+---
+
+<section class="sec cmp">
+  <h2>{t('Baukasten-Seiten gleichen sich. Deine nicht.', "Template sites all look alike. Yours won't.")}</h2>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tpl" viewBox="0 0 160 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1h158v98H1zM1 15h158M10 8h18M104 8h12M121 8h12M138 8h12M52 29h56M62 37h36M68 45h24v8H68z" /><path d="M10 63h42v28H10zM59 63h42v28H59zM108 63h42v28h-42z" /></g></symbol></svg>
+  <div class="same" role="img" aria-label={t('Viele gleiche gezeichnete Vorlagen, dazwischen die echte Website von Cantero Consulting', 'Many identical drawn templates with the real Cantero Consulting website among them')}>
+    {Array.from({ length: 23 }, () => <svg><use href="#tpl" /></svg>)}
+    <img src="/work/cantero-800.webp" srcset="/work/cantero-800.webp 800w, /work/cantero-1600.webp 1600w" sizes="(max-width:900px) 70vw, 36vw" width="1600" height="1000" loading="lazy" alt="" />
+  </div>
+  <div class="why">{reasons.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
+</section>

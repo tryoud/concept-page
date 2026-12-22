@@ -1,7 +1,7 @@
 # tryoud
 
-Marketing site for tryoud — custom websites plus photo, video, and drone content
-for mid-sized German companies. Static Astro + Tailwind, deployed on Cloudflare Pages.
+Marketing site for tryoud: custom websites first, photo, video and drone work as a
+separate service. Static Astro with plain CSS, deployed on Cloudflare Pages.
 
 ## Commands
 
@@ -15,51 +15,48 @@ for mid-sized German companies. Static Astro + Tailwind, deployed on Cloudflare 
 ## Structure
 
 ```
-content/site.json          German + English copy, contact details, form endpoint
-src/pages/index.astro      Homepage; also holds the language-switch script
-src/pages/{imprint,privacy,404}.astro
-src/layouts/Layout.astro   <head>, meta tags, JSON-LD
-src/components/Navigation.astro
+content/site.json          Page titles, contact details, form endpoint, legal texts
+src/i18n.ts                pick() for texts, url() for links in both languages
+src/pages/                 German pages at the root, English ones under en/
+src/components/Home.astro  Order of the homepage sections
 src/components/sections/   One file per homepage section
-src/styles/global.css      Design tokens, .section/.shell rhythm, .card, .btn
+src/components/{Imprint,Privacy,Legal,Review,Navigation,FlightPlan}.astro
+src/data/                  Client reviews and FAQ
+src/scripts/home.js        Living headline, blueprint scroll, tabs, reviews, form
+src/styles/global.css      All styles
+src/layouts/Layout.astro   <head>, meta tags, JSON-LD, language redirect
 ```
 
 ## How the two languages work
 
-German is the rendered default: every translatable node carries `data-i18n="some.key"`
-with the German text inline, so the HTML that ships (and that Google indexes) is German.
-The script at the bottom of `index.astro` snapshots those nodes on load and swaps in
-`content/site.json`'s `en` values when the visitor picks EN; switching back to DE restores
-the snapshot. The choice is kept in `localStorage` and mirrored to `?lang=en`.
+Every page is built twice: `/` in German and `/en/` in English, linked through
+`hreflang`. Texts sit next to each other in the markup: `t('Hallo', 'Hello')`.
 
-Two consequences worth knowing:
+The switch in the header remembers the choice in `localStorage` (`site-language`). A
+visitor who chose English is sent from `/` to `/en/`. Links from the old site with
+`?lang=en` still work.
 
-- **Defaults are keyed by node, not by i18n key.** A key can appear on more than one
-  element (`services.content.title` is on both the service card and the contact
-  `<select>`), and keying by string would let the last one overwrite the others.
-- **New German copy goes in the component**, then the English counterpart goes in
-  `site.json`. A key missing from `site.json` simply stays German.
+English shows translated review excerpts; the full text stays in the original German.
 
 ## Prices
 
 Starting prices live in three places and must be changed together:
 
-- `src/components/sections/Services.astro` — the `from` field per service
-- `src/components/sections/Faq.astro` + `content/site.json` — the "Was kostet eine Website?" answer
-- `src/layouts/Layout.astro` — the `offers` array behind the `ProfessionalService` JSON-LD
+- `src/components/sections/Services.astro`
+- `src/data/faq.json` (the "Was kostet eine Website?" answer, both languages)
+- `src/layouts/Layout.astro` (the `offers` array behind the JSON-LD)
 
-Google flags structured data that disagrees with the visible page, so these three
-must not drift apart.
+Google flags structured data that disagrees with the visible page.
 
-## Scroll reveals
+## Blueprint animation
 
-Sections fade in via `.reveal-on-scroll` + an IntersectionObserver. The hidden state is
-scoped to `html.js` (set by an inline script in `Layout.astro`), so if the script never
-runs the content is simply visible rather than an empty page.
+`Process.astro` holds the markup, block 2 in `home.js` drives it from the scroll
+position. The layers are cut out of `public/work/hnopraxis-*.webp` by percentages (`A`
+in `home.js`), so a new screenshot of that site needs those numbers checked.
 
 ## Screenshots
 
-Hero and Work thumbnails are committed files in `public/work/`: `<key>-800.webp` and
+Project screenshots are committed files in `public/work/`: `<key>-800.webp` and
 `<key>-1600.webp`, where `<key>` is the project key in `Work.astro`. They were captured
 from the live client sites in headless Chrome at a 1440x900 viewport and 2x scale, then
 converted with `cwebp -q 80 -resize 1600 0` (and `800 0`). Refresh them when a client
@@ -67,6 +64,8 @@ site changes visibly; a new project needs both files under its key.
 
 ## Fonts
 
-Inter and Space Grotesk are self-hosted through `@fontsource-variable/*` (imported in
-`Layout.astro`, which also preloads the Latin subsets). Nothing is loaded from Google's
-servers, which German courts have treated as a GDPR violation - keep it that way.
+Two self-hosted subsets of Roboto Flex (SIL Open Font License) in `src/assets/fonts/`:
+`flex-text` for body copy and `flex-display` for headlines (weight 150-950, width
+46-130). They contain Latin characters for German and English only. Nothing is loaded
+from Google's servers, which German courts have treated as a GDPR violation - keep it
+that way.

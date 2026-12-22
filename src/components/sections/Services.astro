@@ -1,144 +1,56 @@
 ---
-interface Props {
-  lang?: string;
-}
-const { lang = 'de' } = Astro.props;
-const isEn = lang === 'en';
+import { pick, type Lang } from '../../i18n';
+import FlightPlan from '../FlightPlan.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
 
-/* Starting rates. These numbers also appear in the FAQ answer ("Was kostet
-   eine Website?") and in the Offer JSON-LD in Layout.astro — keep all three
-   in sync when they change. */
+/* Starting prices also appear in data/faq.json and in the JSON-LD in Layout.astro */
+const separate = t('Wird in der Regel separat gebucht, unabhängig von einer Website.', 'Usually booked separately, independent of a website.');
 const services = [
   {
-    key: 'web',
-    /* Two entry points into the same service: a single landing page, or a
-       full multi-page site. Content/drone stay single-tier. */
-    from: [
-      { de: { label: 'Landing Page', price: '990 €' }, en: { label: 'Landing page', price: '\u20ac990' } },
-      { de: { label: 'Komplettauftritt', price: '3.500 €' }, en: { label: 'Complete website', price: '\u20ac3,500' } },
-    ],
-    icon: 'layout',
-    de: {
-      title: 'Websites & Landing Pages',
-      text: 'Performante Websites, die deine Leistung verständlich machen und auf Anfragen ausgerichtet sind.',
-      bullets: ['Positionierung & UX-Strategie', 'SEO & Performance-Optimierung', 'Astro, WordPress, Cloudflare'],
-    },
-    en: {
-      title: 'Websites & Landing Pages',
-      text: 'High-performance websites that explain your offer clearly and turn visitors into inquiries.',
-      bullets: ['Positioning & UX strategy', 'SEO & performance optimization', 'Astro, WordPress, Cloudflare'],
-    },
+    id: 'web', title: 'Websites', note: '',
+    text: t('Performante Websites, die deine Leistung verständlich machen und auf Anfragen ausgerichtet sind.', 'High-performance websites that explain your offer clearly and turn visitors into inquiries.'),
+    points: [t('Positionierung und UX-Strategie', 'Positioning and UX strategy'), t('SEO und Performance-Optimierung', 'SEO and performance optimization'), 'Astro, WordPress, Cloudflare'],
+    price: t('Landing Page ab 990 €, Komplettauftritt ab 3.500 €', 'Landing page from €990, complete website from €3,500'),
+    cta: t('Website anfragen', 'Request a website'),
   },
   {
-    key: 'content',
-    from: [{ de: { label: null, price: '850 €' }, en: { label: null, price: '\u20ac850' } }],
-    icon: 'video',
-    de: {
-      title: 'Foto & Video',
-      text: 'Foto- und Videocontent, der deine Marke hochwertig zeigt - für Website, Social Media und Kampagnen.',
-      bullets: ['Event-, Portrait- & Redaktionsfotografie', 'Videoproduktion & Videoschnitt', 'Einheitlicher Look für alle Kanäle'],
-    },
-    en: {
-      title: 'Photo & Video',
-      text: 'Photo and video content that presents your brand with a premium look - for websites, social media, and campaigns.',
-      bullets: ['Event, portrait & editorial photography', 'Video production & editing', 'Consistent look across every channel'],
-    },
+    id: 'content', title: t('Foto und Video', 'Photo and video'), note: separate,
+    text: t('Foto- und Videocontent, der deine Marke hochwertig zeigt - für Website, Social Media und Kampagnen.', 'Photo and video content that presents your brand with a premium look - for websites, social media and campaigns.'),
+    points: [t('Event-, Portrait- und Redaktionsfotografie', 'Event, portrait and editorial photography'), t('Videoproduktion und Videoschnitt', 'Video production and editing'), t('Einheitlicher Look für alle Kanäle', 'Consistent look across every channel')],
+    price: t('Ab 850 €', 'From €850'),
+    cta: t('Foto oder Video anfragen', 'Request photo or video'),
   },
   {
-    key: 'drone',
-    from: [{ de: { label: null, price: '590 €' }, en: { label: null, price: '\u20ac590' } }],
-    icon: 'drone',
-    de: {
-      title: 'Drohne & Aerial',
-      text: 'Lizenzierte Drohnenaufnahmen für Immobilien, Events und Markencontent. Filmische Shots.',
-      bullets: ['Lizenzierte Luftaufnahmen', 'Immobilien, Events & Unternehmen', 'Ruhige, filmische Shots'],
-    },
-    en: {
-      title: 'Drone & Aerial',
-      text: 'Licensed drone footage for real estate, events, and brand content. Cinematic shots.',
-      bullets: ['Licensed aerial footage', 'Real estate, events & companies', 'Smooth, cinematic shots'],
-    },
+    id: 'drone', title: t('Drohne', 'Drone'), note: separate,
+    text: t('Lizenzierte Drohnenaufnahmen für Immobilien, Events und Markencontent.', 'Licensed drone footage for real estate, events and brand content.'),
+    points: [t('Lizenzierte Luftaufnahmen', 'Licensed aerial footage'), t('Immobilien, Events und Unternehmen', 'Real estate, events and companies'), t('Ruhige, filmische Shots', 'Smooth, cinematic shots')],
+    price: t('Ab 590 €', 'From €590'),
+    cta: t('Drohnenaufnahmen anfragen', 'Request drone footage'),
   },
 ];
+const sizes = '(max-width:900px) 92vw, 50vw';
 ---
 
-<section id="services" class="section px-0 w-full bg-[#0b0c0e] relative z-40">
-  <div class="shell">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
-      <div class="reveal-on-scroll max-w-xl">
-        <span class="eyebrow mb-3" data-i18n="services.eyebrow">{isEn ? 'Services' : 'Leistungen'}</span>
-        <h2 class="text-3xl md:text-5xl text-white leading-[1.1]">
-          <span data-i18n="services.headingPrefix">{isEn ? 'What I' : 'Was ich'}</span> <span class="text-cyan-400" data-i18n="services.headingAccent">{isEn ? 'do.' : 'mache.'}</span>
-        </h2>
+<section class="sec serv" id="services">
+  <div>
+    <div class="pick" role="tablist" aria-label={t('Leistungen', 'Services')} aria-orientation="vertical">
+      {services.map((s, i) => <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={`pane-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.title}</button>)}
+    </div>
+    {services.map((s, i) => (
+      <div class="pane" role="tabpanel" id={`pane-${s.id}`} aria-labelledby={`tab-${s.id}`} tabindex="0" hidden={i > 0}>
+        <p>{s.text}</p>
+        {s.note && <p class="own">{s.note}</p>}
+        <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+        <p class="price">{s.price}</p>
+        <a class="btn" href="#contact" data-service={s.id}>{s.cta}</a>
       </div>
-      <p class="text-zinc-400 max-w-sm reveal-on-scroll leading-relaxed" data-i18n="services.subline">
-        {isEn ? 'Strategy, design, code, and content from one source - without the friction of juggling three different vendors.' : 'Strategie, Design, Code und Content aus einer Hand - ohne Reibungsverluste zwischen drei verschiedenen Dienstleistern.'}
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {services.map((s, i) => (
-        <div class="card reveal-on-scroll p-7 flex flex-col group" style={`--reveal-delay: ${i * 90}ms`}>
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 transition-transform duration-500 group-hover:scale-105">
-              {s.icon === 'layout' && <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>}
-              {s.icon === 'video' && <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>}
-              {s.icon === 'drone' && <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="m5 12-2-2 2-2"/><path d="m19 12 2-2-2-2"/><path d="m5 16-2 2 2 2"/><path d="m19 16 2 2-2 2"/><circle cx="12" cy="5" r="3"/></svg>}
-            </div>
-            <span class="text-xs font-mono text-zinc-600 pt-1">{String(i + 1).padStart(2, '0')}</span>
-          </div>
-
-          <h3 class="text-xl font-semibold text-white mb-3" data-i18n={`services.${s.key}.title`}>{isEn ? s.en.title : s.de.title}</h3>
-          <p class="text-zinc-400 leading-relaxed text-sm mb-6" data-i18n={`services.${s.key}.text`}>{isEn ? s.en.text : s.de.text}</p>
-
-          <ul class="space-y-2.5 text-sm text-zinc-500 mb-7">
-            {(isEn ? s.en.bullets : s.de.bullets).map((b, bi) => (
-              <li class="flex items-start gap-2.5">
-                <span class="w-1 h-1 rounded-full bg-cyan-500 mt-2 shrink-0"></span>
-                <span data-i18n={`services.${s.key}.bullet${bi + 1}`}>{b}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-auto pt-5 border-t border-white/8 flex items-end justify-between gap-3">
-            <div class={s.from.length > 1 ? 'space-y-2' : ''}>
-              <span class="block text-[0.65rem] uppercase tracking-[0.15em] text-zinc-600" data-i18n="services.fromLabel">{isEn ? 'Projects from' : 'Projekte ab'}</span>
-              {s.from.map((tier, ti) => (
-                <div class={ti > 0 ? 'mt-1' : ''}>
-                  {tier.de.label && (
-                    <span class="block text-[0.65rem] text-zinc-500" data-i18n={`services.${s.key}.tier${ti}Label`}>{isEn ? tier.en.label : tier.de.label}</span>
-                  )}
-                  <span class="text-lg font-semibold text-white" data-i18n={`services.${s.key}.tier${ti}Price`}>{isEn ? tier.en.price : tier.de.price}</span>
-                </div>
-              ))}
-            </div>
-            <a
-              href="#contact"
-              data-service={s.key}
-              class="service-cta shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-            >
-              <span data-i18n="services.cta">{isEn ? 'Enquire' : 'Anfragen'}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <p class="mt-6 text-sm text-zinc-500 reveal-on-scroll" data-i18n="services.priceNote">
-      {isEn ? 'Final price depends on scope - you get a fixed quote before anything starts. No hourly surprises.' : 'Der Endpreis hängt vom Umfang ab - du bekommst vor dem Start ein Festpreis-Angebot. Keine Überraschungen nach Stundenzettel.'}
-    </p>
+    ))}
+  </div>
+  <div class="view">
+    <img class="on" src="/work/examdraft-800.webp" srcset="/work/examdraft-800.webp 800w, /work/examdraft-1600.webp 1600w" sizes={sizes} width="1600" height="1000" loading="lazy" alt={t('Website von ExamDraft', 'ExamDraft website')} />
+    <img src="/about/nikolas-event-1400.webp" srcset="/about/nikolas-event-800.webp 800w, /about/nikolas-event-1400.webp 1400w, /about/nikolas-event-1920.webp 1920w" sizes={sizes} width="1920" height="1280" loading="lazy" aria-hidden="true" alt={t('Nikolas Maerker beim Videodreh auf einem Event', 'Nikolas Maerker filming at an event')} />
+    <FlightPlan label={t('Zeichnung: Flugplan über einem Gebäude', 'Drawing: flight path above a building')} />
   </div>
 </section>
-
-<script>
-  // Clicking "Anfragen" on a service card preselects that service in the contact form
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLAnchorElement>('.service-cta').forEach(link => {
-      link.addEventListener('click', () => {
-        const select = document.getElementById('contact-service') as HTMLSelectElement | null;
-        if (select && link.dataset.service) select.value = link.dataset.service;
-      });
-    });
-  });
-</script>

@@ -1,72 +1,31 @@
 ---
-interface Props {
-  lang?: string;
-}
-const { lang = 'de' } = Astro.props;
-const isEn = lang === 'en';
+import { pick, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
 
-const steps = [
-  {
-    de: { title: 'Erstgespräch', text: 'Wir klären in 30 Minuten, was du brauchst, was es bringen soll und ob ich der Richtige dafür bin.' },
-    en: { title: 'First call', text: 'In 30 minutes we clarify what you need, what it should achieve, and whether I am the right fit.' },
-    badgeDe: 'Kostenlos',
-    badgeEn: 'Free',
-  },
-  {
-    de: { title: 'Konzept & Angebot', text: 'Positionierung, Struktur und technischer Ansatz - inklusive Festpreis-Angebot, bevor irgendetwas beginnt.' },
-    en: { title: 'Concept & quote', text: 'Positioning, structure, and technical approach - including a fixed-price quote before anything starts.' },
-    badgeDe: null,
-    badgeEn: null,
-  },
-  {
-    de: { title: 'Umsetzung', text: 'Design, Entwicklung und Content-Produktion. Du siehst Zwischenstände und gibst Feedback, bevor es final wird.' },
-    en: { title: 'Build', text: 'Design, development, and content production. You see progress and give feedback before anything is final.' },
-    badgeDe: null,
-    badgeEn: null,
-  },
-  {
-    de: { title: 'Launch & Betreuung', text: 'Go-Live, Übergabe und auf Wunsch laufende Pflege und Optimierung.' },
-    en: { title: 'Launch & support', text: 'Go-live, hand-over, and ongoing maintenance and optimization if you want it.' },
-    badgeDe: null,
-    badgeEn: null,
-  },
+/* The scroll position drives everything here, see block 2 in scripts/home.js.
+   The order of the labels has to match NOTES there. */
+const labels = [t('Kopfzeile', 'Header'), 'Dr. Baur', t('Termin', 'Booking'), 'Doctolib', 'Dr. Pfisterer', t('Begrüßung', 'Welcome')];
+const questions = [
+  t('Was soll die Website bringen?', 'What should the website achieve?'),
+  t('Wen soll sie überzeugen?', 'Who should it convince?'),
+  t('Was stört dich heute?', 'What bothers you today?'),
 ];
 ---
 
-<section id="process" class="section w-full bg-[#0b0c0e] relative z-40 border-t border-white/10">
-  <div class="shell">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal-on-scroll">
-      <div class="max-w-xl">
-        <span class="eyebrow mb-3" data-i18n="process.eyebrow">{isEn ? 'Process' : 'Ablauf'}</span>
-        <h2 class="text-3xl md:text-5xl text-white leading-[1.1]">
-          <span data-i18n="process.headingPrefix">{isEn ? 'How' : 'So'}</span> <span class="text-cyan-400" data-i18n="process.headingAccent">{isEn ? 'I work.' : 'arbeite ich.'}</span>
-        </h2>
-      </div>
-      <p class="text-zinc-400 max-w-sm leading-relaxed" data-i18n="process.subline">
-        {isEn ? 'Four clear steps. You always know what happens next and what it costs.' : 'Vier klare Schritte. Du weißt jederzeit, was als Nächstes passiert und was es kostet.'}
-      </p>
+<section class="track" id="process" aria-label={t('So entsteht deine Website', 'How your website takes shape')}>
+  <div class="stage">
+    <div class="txt">
+      <div class="step"><h2>{t('Erst reden wir.', 'First, we talk.')}</h2><p>{t('In 30 Minuten klären wir, was du brauchst und was es bringen soll. Kostenlos.', 'In 30 minutes we clarify what you need and what it should achieve. Free of charge.')}</p></div>
+      <div class="step"><h2>{t('Dann steht der Plan.', 'Then there is a plan.')}</h2><p>{t('Struktur, Positionierung und Technik. Dazu ein Festpreis, bevor irgendetwas beginnt.', 'Structure, positioning and technology. Plus a fixed price before anything starts.')}</p></div>
+      <div class="step"><h2>{t('Dann baue ich.', 'Then I build.')}</h2><p>{t('Design und Entwicklung. Du siehst Zwischenstände und gibst Feedback, bevor es final wird.', 'Design and development. You see progress and give feedback before anything is final.')}</p></div>
+      <div class="step"><h2>{t('Dann geht sie online.', 'Then it goes live.')}</h2><p>{t('Mit Übergabe und auf Wunsch laufender Pflege. So wie hier bei der HNO-Praxis Frankfurt.', 'With a proper hand-over and ongoing maintenance if you want it. Just like this ENT practice in Frankfurt.')}</p><a class="link" href="https://hno-praxis-baur-pfisterer.de/" target="_blank" rel="noopener">{t('Fertige Website ansehen', 'View the finished website')}</a></div>
     </div>
-
-    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
-      <!-- Connecting rail (desktop only) -->
-      <div class="hidden lg:block absolute top-[1.4rem] left-[6%] right-[6%] h-px bg-gradient-to-r from-cyan-500/40 via-white/10 to-transparent" aria-hidden="true"></div>
-
-      {steps.map((step, idx) => (
-        <li class="relative reveal-on-scroll" style={`--reveal-delay: ${idx * 90}ms`}>
-          <div class="flex items-center gap-3 mb-5">
-            <span class="relative z-10 w-11 h-11 shrink-0 rounded-full bg-[#0b0c0e] border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-semibold text-sm">
-              {String(idx + 1).padStart(2, '0')}
-            </span>
-            {(isEn ? step.badgeEn : step.badgeDe) && (
-              <span class="text-[0.65rem] font-semibold uppercase tracking-[0.12em] px-2 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300" data-i18n={`process.steps.${idx}.badge`}>
-                {isEn ? step.badgeEn : step.badgeDe}
-              </span>
-            )}
-          </div>
-          <h3 class="text-lg font-semibold text-white mb-2" data-i18n={`process.steps.${idx}.title`}>{isEn ? step.en.title : step.de.title}</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed" data-i18n={`process.steps.${idx}.text`}>{isEn ? step.en.text : step.de.text}</p>
-        </li>
-      ))}
-    </ol>
+    <div class="scene" aria-hidden="true">
+      <div class="page"><div class="plate"></div><div class="ask">{questions.map((q) => <p>{q}</p>)}</div></div>
+      <div class="notes"><svg></svg>{labels.map((l) => <b>{l}</b>)}</div>
+    </div>
+    <ol class="phase" aria-hidden="true"><li>{t('Gespräch', 'Call')}</li><li>Plan</li><li>{t('Umsetzung', 'Build')}</li><li>Launch</li></ol>
   </div>
 </section>
