@@ -49,8 +49,11 @@ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Ac
 catch{st.textContent=f.dataset.error}finally{btn.disabled=false;btn.textContent=label}};
 done.querySelector('button').onclick=()=>{done.hidden=true;f.hidden=false;f.elements.name.focus()}}
 
-/* Before/after slider */
-$$('.ba input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--pos',r.value+'%');r.oninput=set;set()});
+/* Before/after slider: swings once to both sides when it comes into view, until someone takes over */
+$$('.ba input').forEach(r=>{const pos=v=>r.parentElement.style.setProperty('--pos',v+'%'),keys=[+r.value,12,88,+r.value];let taken=calm;
+r.oninput=()=>{taken=true;pos(r.value)};['pointerdown','touchstart','keydown'].forEach(e=>r.addEventListener(e,()=>taken=true,{passive:true}));pos(r.value);if(calm)return;
+const play=()=>{const t0=performance.now(),tick=now=>{if(taken)return;const p=Math.min(1,Math.max(0,(now-t0)/2600))*3,i=Math.min(2,p|0),v=keys[i]+(keys[i+1]-keys[i])*ease(p-i,0,1);pos(v);r.value=v;if(p<3)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();setTimeout(play,400)}},{threshold:.6});io.observe(r.parentElement)});
 
 /* 7 Language: coming from the other version, return to the same place with the form still filled */
 {const S=$$('main>section'),f=$('#contact-form'),keep=['name','email','service','message'];
