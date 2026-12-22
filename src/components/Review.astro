@@ -8,7 +8,11 @@ const t = pick(lang);
 const more = t('Ganze Bewertung lesen', 'Read the original in German');
 ---
 
-<figure>
-  <blockquote id={id} class:list={{ big }}><p data-short>{t(r.short, r.shortEn)}</p><p data-full lang="de" hidden>{r.full}</p></blockquote>
-  <button class="more" type="button" aria-expanded="false" aria-controls={id} aria-label={`${more}: ${r.name}`} data-more={more} data-less={t('Weniger anzeigen', 'Show translation')}>{more}</button><figcaption><b>{r.name}</b>{t(r.role, r.roleEn)}</figcaption>
+<figure class:list={['sheet', { lead: big }]}>
+  <blockquote id={id}><p data-short>{t(r.short, r.shortEn)}</p><p data-full lang="de" hidden>{r.full}</p></blockquote>
+  <figcaption>
+    <b>{r.name}</b>
+    <span>{t(r.role, r.roleEn)}</span>
+    <button class="more" type="button" aria-expanded="false" aria-controls={id} aria-label={`${more}: ${r.name}`} data-more={more} data-less={t('Weniger anzeigen', 'Show translation')}>{more}</button>
+  </figcaption>
 </figure>

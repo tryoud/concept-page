@@ -8,7 +8,8 @@ const [lead, ...rest] = reviews;
 const t = pick(lang);
 ---
 
-<section class="sec voice" id="testimonials" aria-label={t('Kundenstimmen', 'Client feedback')}>
+<section class="sec voice" id="testimonials">
+  <h2>{t('Was Kunden sagen.', 'What clients say.')}</h2>
   <Review lang={lang} id="review-0" review={lead} big />
   <div class="two">{rest.map((r, i) => <Review lang={lang} id={`review-${i + 1}`} review={r} />)}</div>
 </section>

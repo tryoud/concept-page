@@ -37,7 +37,7 @@ const p=$('.view svg path[stroke-dasharray]'),dr=$('#dr'),n=p.getTotalLength(),p
 T[2].addEventListener('click',()=>{if(calm)return;const t=performance.now(),f=x=>{const k=Math.min(1,(x-t)/2600);put(.06+.7*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
 /* 5 Reviews: short version first, full text on click */
-$$('.more').forEach(b=>b.onclick=()=>{const q=b.previousElementSibling,open=b.getAttribute('aria-expanded')!=='true',t=open?b.dataset.less:b.dataset.more;q.querySelector('[data-short]').hidden=open;q.querySelector('[data-full]').hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=t;b.setAttribute('aria-label',t+': '+b.nextElementSibling.firstChild.textContent);if(!open&&b.getBoundingClientRect().top<90)b.parentElement.scrollIntoView({block:'start'})});
+$$('.more').forEach(b=>b.onclick=()=>{const f=b.closest('figure'),q=f.querySelector('blockquote'),open=b.getAttribute('aria-expanded')!=='true',t=open?b.dataset.less:b.dataset.more;q.querySelector('[data-short]').hidden=open;q.querySelector('[data-full]').hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=t;b.setAttribute('aria-label',t+': '+f.querySelector('b').textContent);if(!open&&b.getBoundingClientRect().top<90)f.scrollIntoView({block:'start'})});
 
 /* 6 Contact: send in place, confirm in place */
 {const f=$('#contact-form'),btn=f.querySelector('button'),st=$('.status'),done=$('.done'),need=[...f.querySelectorAll('[required]')];
