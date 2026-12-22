@@ -1,5 +1,6 @@
 ---
 import { pick, type Lang } from '../../i18n';
+import BeforeAfter from '../BeforeAfter.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = pick(lang);
@@ -17,14 +18,23 @@ const set = (key: string) => `/work/${key}-800.webp 800w, /work/${key}-1600.webp
 
 <section class="sec work" id="work">
   <h2>{t('Gerade online.', 'Live right now.')}</h2>
-  <a class="feat" href="https://hno-praxis-baur-pfisterer.de/" target="_blank" rel="noopener">
-    <div class="mos"><img src="/work/hnopraxis-800.webp" srcset={set('hnopraxis')} sizes="(max-width:900px) 92vw, 60vw" width="1600" height="1000" loading="lazy" alt="" /></div>
+  <div class="feat">
+    <div class="mos">
+      <BeforeAfter
+        lang={lang}
+        before="/work/hno-praxis/start-desktop-alt"
+        after="/work/hnopraxis"
+        beforeAlt={t('Alte Website der HNO-Praxis Frankfurt', 'Old website of the ENT practice in Frankfurt')}
+        afterAlt={t('Neue Website der HNO-Praxis Frankfurt', 'New website of the ENT practice in Frankfurt')}
+        sizes="(max-width:900px) 92vw, 60vw"
+      />
+    </div>
     <div>
-      <h3>{t('HNO-Praxis Frankfurt', 'ENT practice, Frankfurt')}</h3>
+      <h3><a href="https://hno-praxis-baur-pfisterer.de/" target="_blank" rel="noopener">{t('HNO-Praxis Frankfurt', 'ENT practice, Frankfurt')}</a></h3>
       <p>{t('Relaunch einer Facharztpraxis mit eigenem Bereich je Ärztin und Online-Terminen über Doctolib.', 'Relaunch of a specialist practice with a section per doctor and online booking via Doctolib.')}</p>
       <p>{t('Hauptinhalt sichtbar nach 2,0 statt 7,1 Sekunden.', 'Main content visible after 2.0 instead of 7.1 seconds.')}</p>
     </div>
-  </a>
+  </div>
   <div class="grid">
     {projects.map((p) => (
       <a href={p.href} target="_blank" rel="noopener">

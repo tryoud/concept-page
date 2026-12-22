@@ -49,6 +49,9 @@ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Ac
 catch{st.textContent=f.dataset.error}finally{btn.disabled=false;btn.textContent=label}};
 done.querySelector('button').onclick=()=>{done.hidden=true;f.hidden=false;f.elements.name.focus()}}
 
+/* Before/after slider */
+$$('.ba input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--pos',r.value+'%');r.oninput=set;set()});
+
 /* 7 Language: coming from the other version, return to the same place with the form still filled */
 {const S=$$('main>section'),f=$('#contact-form'),keep=['name','email','service','message'];
 $$('.lang').forEach(l=>l.addEventListener('click',()=>{const i=Math.max(0,S.findLastIndex(x=>x.getBoundingClientRect().top<=innerHeight*.3)),r=S[i].getBoundingClientRect();try{sessionStorage.setItem('switch',JSON.stringify([i,-r.top/r.height,keep.map(n=>f.elements[n].value)]))}catch{}}));

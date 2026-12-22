@@ -64,9 +64,17 @@ h3{font-size:1.35rem;font-weight:680;letter-spacing:-.01em;line-height:1.2}
 .feat h3{font-size:clamp(1.7rem,2.9vw,3rem);letter-spacing:-.03em;margin-bottom:.8rem}.feat p+p{margin-top:.8rem}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2.5rem,5vw,5rem) clamp(1.25rem,2.6vw,2.6rem);align-items:start}
 .grid>:nth-child(1){grid-column:span 7}.grid>:nth-child(2){grid-column:span 5}.grid>:nth-child(3){grid-column:span 4}.grid>:nth-child(4){grid-column:span 4}.grid>:nth-child(5){grid-column:span 4}
-.work a{text-decoration:none}.grid a{display:block}.work a:hover h3{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em}
+.work a{text-decoration:none}.grid a{display:block}.work a:hover h3,.feat h3 a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em}
 .mos{perspective:1400px}.mos img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mos{view-timeline:--m}.mos img{transform-origin:50% 100%;animation:level linear both;animation-timeline:--m;animation-range:entry 0% cover 42%}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mos{view-timeline:--m}.grid .mos img,.ba{transform-origin:50% 100%;animation:level linear both;animation-timeline:--m;animation-range:entry 0% cover 42%}}}
+/* The thumb is 56px wide and the input 28px wider on each side, so its centre sits exactly on --pos */
+.ba{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}.ba:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.ba .old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba span{position:absolute;right:.75rem;bottom:.75rem;padding:.3rem .7rem;background:var(--night);color:#fff;font-size:.95rem;font-weight:620}.ba .old span{right:auto;left:.75rem}
+.ba i{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--blue);pointer-events:none}
+.ba i svg{position:absolute;top:50%;left:50%;box-sizing:border-box;width:52px;height:52px;padding:14px;border-radius:50%;background:var(--blue);color:#fff;transform:translate(-50%,-50%)}
+.ba input{position:absolute;top:0;left:-28px;width:calc(100% + 56px);height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none;-webkit-appearance:none}
+.ba input::-webkit-slider-runnable-track{height:100%}.ba input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:100%}.ba input::-moz-range-track{height:100%}.ba input::-moz-range-thumb{width:56px;height:100%;border:0;border-radius:0}
 @keyframes level{from{transform:rotateX(38deg) scale(.9)}to{transform:none}}
 .grid h3{margin:1rem 0 .25rem}.grid p{color:#d5ddff;max-width:34rem}
 
