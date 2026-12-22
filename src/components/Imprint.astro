@@ -1,0 +1,22 @@
+---
+import { pick, type Lang } from '../i18n';
+import site from '../../content/site.json';
+import Legal from './Legal.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const legal = site[lang].legal.imprint;
+---
+
+<Legal {lang} path="/imprint" title={legal.title}>
+  <h2>{t('Unternehmen', 'Company')}</h2>
+  <p>{legal.company}</p>
+  <h2>{t('Anschrift', 'Address')}</h2>
+  <p>{legal.address}</p>
+  <h2>{t('Kontakt', 'Contact')}</h2>
+  <p>{legal.email}</p>
+  <h2>{t('Verantwortlich für den Inhalt', 'Responsible for content')}</h2>
+  <p>{legal.responsible}</p>
+  <h2>{t('USt-IdNr.', 'VAT ID')}</h2>
+  <p>{legal.vat}</p>
+</Legal>

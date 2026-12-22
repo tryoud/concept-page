@@ -1,282 +1,52 @@
 ---
-interface Props {
-  lang?: string;
-}
-const { lang = 'de' } = Astro.props;
-const isEn = lang === 'en';
-
-/* What happens after "send" - mirrors the first two steps of Process.astro so
-   the visitor knows the cost of clicking is one short reply, not a sales funnel. */
-const nextSteps = [
-  { key: 'reply', de: 'Antwort innerhalb von 24 Stunden', en: 'Reply within 24 hours' },
-  { key: 'call', de: 'Kostenloses 30-Minuten-Gespräch', en: 'Free 30-minute call' },
-  { key: 'quote', de: 'Festpreis-Angebot, erst dann geht es los', en: 'Fixed-price quote before anything starts' },
-];
-
-const budgets = [
-  { value: 'lt-1500', de: 'unter 1.500 €', en: 'under €1,500' },
-  { value: '1500-3000', de: '1.500 - 3.000 €', en: '€1,500 - 3,000' },
-  { value: '3000-6000', de: '3.000 - 6.000 €', en: '€3,000 - 6,000' },
-  { value: 'gt-6000', de: 'über 6.000 €', en: 'over €6,000' },
-  { value: 'open', de: 'Noch offen', en: 'Not sure yet' },
-];
+import { pick, type Lang } from '../../i18n';
+import { url } from '../../i18n';
+import site from '../../../content/site.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const { email, form } = site.meta.contact;
 ---
 
-<section id="contact" class="section w-full relative overflow-hidden bg-[#050506]">
-  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(34,211,238,0.10), transparent 65%);"></div>
-  <div class="shell relative z-10">
-    <!-- Two columns from lg up: the single centred column left a 1440px screen
-         mostly empty and pushed the form below the fold. -->
-    <div class="cta-content grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-start opacity-0 translate-y-8">
-      <div class="flex flex-col items-start text-left lg:sticky lg:top-28">
-        <span class="eyebrow mb-4" data-i18n="contact.eyebrow">{isEn ? 'Contact' : 'Kontakt'}</span>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight leading-[1.1]">
-          <span data-i18n="contact.headingPrefix">{isEn ? "Let's build something" : 'Lass uns etwas'}</span>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-500" data-i18n="contact.headingAccent">{isEn ? 'lasting' : 'Bleibendes'}</span>
-          <span data-i18n="contact.headingSuffix">{isEn ? 'together.' : 'bauen.'}</span>
-        </h2>
-        <p class="text-base sm:text-lg text-zinc-400 mb-8 max-w-xl leading-relaxed" data-i18n="contact.subline">
-          {isEn ? "Tell me briefly about your project - you'll usually get an honest assessment within 24 hours." : 'Erzähl mir kurz von deinem Projekt - du bekommst in der Regel innerhalb von 24 Stunden eine ehrliche Einschätzung.'}
-        </p>
-
-        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 mb-4" data-i18n="contact.nextHeading">{isEn ? 'What happens next' : 'So geht es weiter'}</h3>
-        <ol class="space-y-3.5 mb-8">
-          {nextSteps.map((s, i) => (
-            <li class="flex items-center gap-3.5 text-zinc-300">
-              <span class="w-7 h-7 shrink-0 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold flex items-center justify-center">{i + 1}</span>
-              <span data-i18n={`contact.next.${s.key}`}>{isEn ? s.en : s.de}</span>
-            </li>
-          ))}
-        </ol>
-
-        <p class="text-sm text-zinc-500 flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
-          <span data-i18n="contact.reassurance">{isEn ? 'Free and non-binding - no newsletters, no hold music.' : 'Unverbindlich und kostenlos - keine Newsletter, keine Warteschleife.'}</span>
-        </p>
-
-        <p class="mt-6 text-sm text-zinc-500">
-          <span data-i18n="contact.directLabel">{isEn ? 'Or email me directly:' : 'Oder direkt per E-Mail:'}</span>
-          <a href="mailto:nikolas.maerker@gmail.com" class="text-zinc-300 hover:text-cyan-400 transition-colors font-medium">nikolas.maerker@gmail.com</a>
-        </p>
-
-        <div class="mt-8 flex items-center gap-5 sm:gap-6">
-          <a href="https://www.instagram.com/nikolasmaerker" target="_blank" rel="noopener" aria-label="Instagram" class="text-zinc-500 hover:text-white transition-colors p-2 -m-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-          </a>
-          <a href="https://github.com/tryoud" target="_blank" rel="noopener" aria-label="GitHub" class="text-zinc-500 hover:text-white transition-colors p-2 -m-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/nikolasmaerker/" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-zinc-500 hover:text-white transition-colors p-2 -m-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="card contact-card p-6 sm:p-8">
-        <form id="contact-form" class="w-full space-y-4" action="https://formspree.io/f/mzdakanj" method="POST" novalidate>
-          <!-- Formspree's own honeypot name: submissions with _gotcha filled are dropped.
-               The previous "company" name was just another field Formspree forwarded,
-               and browsers happily autofill a field called company. -->
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
-          <input type="hidden" name="_subject" value={isEn ? 'New inquiry via tryoud.com' : 'Neue Anfrage über tryoud.com'} />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="cf-name" class="field-label"><span data-i18n="contact.form.name">{isEn ? 'Name' : 'Name'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
-              <input id="cf-name" type="text" name="name" autocomplete="name" required class="field" />
-            </div>
-            <div>
-              <label for="cf-email" class="field-label"><span data-i18n="contact.form.email">{isEn ? 'Email' : 'E-Mail'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
-              <input id="cf-email" type="email" name="email" autocomplete="email" required class="field" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="cf-company" class="field-label"><span data-i18n="contact.form.company">{isEn ? 'Company' : 'Unternehmen'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
-              <input id="cf-company" type="text" name="company" autocomplete="organization" class="field" />
-            </div>
-            <div>
-              <label for="cf-phone" class="field-label"><span data-i18n="contact.form.phone">{isEn ? 'Phone for a callback' : 'Telefon für Rückruf'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
-              <input id="cf-phone" type="tel" name="phone" autocomplete="tel" class="field" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="contact-service" class="field-label" data-i18n="contact.form.serviceLabel">{isEn ? 'What do you need?' : 'Was brauchst du?'}</label>
-              <select id="contact-service" name="service" class="field field-select">
-                <option value="" data-i18n="contact.form.serviceDefault">{isEn ? 'Please choose' : 'Bitte wählen'}</option>
-                <option value="web" data-i18n="services.web.title">{isEn ? 'Websites & Landing Pages' : 'Websites & Landing Pages'}</option>
-                <option value="content" data-i18n="services.content.title">{isEn ? 'Photo & Video' : 'Foto & Video'}</option>
-                <option value="drone" data-i18n="services.drone.title">{isEn ? 'Drone & Aerial' : 'Drohne & Aerial'}</option>
-                <option value="other" data-i18n="contact.form.serviceOther">{isEn ? 'Something else' : 'Etwas anderes'}</option>
-              </select>
-            </div>
-            <div>
-              <label for="cf-budget" class="field-label"><span data-i18n="contact.form.budget">{isEn ? 'Budget' : 'Budget'}</span> <span class="field-optional" data-i18n="contact.form.optional">{isEn ? 'optional' : 'optional'}</span></label>
-              <select id="cf-budget" name="budget" class="field field-select">
-                <option value="" data-i18n="contact.form.budgetDefault">{isEn ? 'Please choose' : 'Bitte wählen'}</option>
-                {budgets.map(b => (
-                  <option value={b.value} data-i18n={`contact.form.budgets.${b.value}`}>{isEn ? b.en : b.de}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="cf-message" class="field-label"><span data-i18n="contact.form.message">{isEn ? 'Message' : 'Nachricht'}</span> <span class="text-cyan-400" aria-hidden="true">*</span></label>
-            <textarea
-              id="cf-message"
-              name="message"
-              rows="5"
-              required
-              class="field resize-y min-h-[8rem]"
-              placeholder={isEn ? 'What is it about? E.g. new website, relaunch, image film - a link to your current site helps.' : 'Worum geht es? Z. B. neue Website, Relaunch, Imagefilm - ein Link zur aktuellen Seite hilft.'}
-              data-i18n-placeholder="contact.form.messagePlaceholder"
-            ></textarea>
-          </div>
-
-          <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
-            <button type="submit" id="contact-submit" class="group btn btn-primary w-full sm:w-fit text-base disabled:opacity-60 disabled:cursor-wait">
-              <span data-i18n="contact.form.submit">{isEn ? 'Send inquiry' : 'Anfrage senden'}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
-            <span class="text-xs text-zinc-500" data-i18n="contact.form.replyNote">{isEn ? 'Usually answered the same day.' : 'Meist noch am selben Tag beantwortet.'}</span>
-          </div>
-
-          <p class="text-xs text-zinc-500 leading-relaxed">
-            <span data-i18n="contact.form.privacy">{isEn ? 'I only use your details to answer your inquiry. More in the' : 'Deine Angaben nutze ich nur, um deine Anfrage zu beantworten. Mehr dazu in der'}</span>
-            <a href="/privacy" class="underline underline-offset-2 hover:text-zinc-300" data-i18n="contact.form.privacyLink">{isEn ? 'privacy policy' : 'Datenschutzerklärung'}</a>.
-          </p>
-
-          <p id="contact-status" class="hidden text-sm sm:text-base rounded-xl border px-4 py-3" role="status" aria-live="polite"></p>
-        </form>
-
-        <!-- Shown in place of the form after a successful send -->
-        <div id="contact-success" class="hidden py-6 text-left" role="status" aria-live="polite" tabindex="-1">
-          <span class="w-12 h-12 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 flex items-center justify-center mb-5" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <h3 class="text-2xl text-white mb-3" data-i18n="contact.success.heading">{isEn ? 'Message received.' : 'Nachricht ist angekommen.'}</h3>
-          <p class="text-zinc-400 leading-relaxed max-w-md" data-i18n="contact.success.text">
-            {isEn ? 'Thanks! I will get back to you within 24 hours, usually sooner, with an honest first assessment and a suggestion for a short call.' : 'Danke! Ich melde mich innerhalb von 24 Stunden, meist schneller, mit einer ehrlichen ersten Einschätzung und einem Terminvorschlag für ein kurzes Gespräch.'}
-          </p>
-          <button type="button" id="contact-again" class="btn btn-secondary text-sm mt-7" data-i18n="contact.success.again">{isEn ? 'Send another message' : 'Weitere Nachricht senden'}</button>
-        </div>
-      </div>
+<section class="sec con" id="contact">
+  <div>
+    <h2>{t('Lass uns etwas Bleibendes bauen.', "Let's build something lasting.")}</h2>
+    <p class="p">{t('Erzähl mir kurz von deinem Projekt. Du bekommst eine ehrliche Einschätzung.', 'Tell me briefly about your project. You get an honest assessment.')}</p>
+    <ol>
+      <li>{t('Antwort innerhalb von 24 Stunden', 'Reply within 24 hours')}</li>
+      <li>{t('Kostenloses 30-Minuten-Gespräch', 'Free 30-minute call')}</li>
+      <li>{t('Festpreis-Angebot, erst dann geht es los', 'Fixed-price quote before anything starts')}</li>
+    </ol>
+    <p class="direct">{t('Oder direkt per E-Mail:', 'Or email me directly:')} <a href={`mailto:${email}`}>{email}</a></p>
+  </div>
+  <div>
+    <form
+      id="contact-form" action={form.endpoint} method="POST" novalidate
+      data-sending={t('Wird gesendet …', 'Sending …')}
+      data-invalid={t('Bitte Name, eine gültige E-Mail-Adresse und deine Nachricht ausfüllen.', 'Please fill in your name, a valid email address and your message.')}
+      data-error={t(`Das hat leider nicht geklappt. Schreib mir bitte direkt an ${email}`, `That didn't work. Please email me directly at ${email}`)}
+    >
+      <!-- Formspree's honeypot: submissions with _gotcha filled are dropped -->
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value={t('Neue Anfrage über tryoud.com', 'New inquiry via tryoud.com')} />
+      <label>Name<input name="name" autocomplete="name" required /></label>
+      <label>{t('E-Mail', 'Email')}<input name="email" type="email" autocomplete="email" required /></label>
+      <label class="w">{t('Was brauchst du?', 'What do you need?')}<select name="service">
+        <option value="">{t('Bitte wählen', 'Please choose')}</option>
+        <option value="web">{t('Website oder Landing Page', 'Website or landing page')}</option>
+        <option value="content">{t('Foto und Video', 'Photo and video')}</option>
+        <option value="drone">{t('Drohnenaufnahmen', 'Drone footage')}</option>
+        <option value="other">{t('Etwas anderes', 'Something else')}</option>
+      </select></label>
+      <label class="w">{t('Nachricht', 'Message')}<textarea name="message" rows="5" required placeholder={t('Worum geht es? Ein Link zur aktuellen Seite hilft.', 'What is it about? A link to your current site helps.')}></textarea></label>
+      <button class="btn">{t('Anfrage senden', 'Send inquiry')}</button>
+      <p class="w status" role="alert"></p>
+      <p class="w fine">{t('Deine Angaben nutze ich nur, um deine Anfrage zu beantworten. Mehr dazu in der', 'I only use your details to answer your inquiry. More in the')} <a href={url(lang, '/privacy')}>{t('Datenschutzerklärung', 'privacy policy')}</a>.</p>
+    </form>
+    <div class="done" role="status" tabindex="-1" hidden>
+      <h3>{t('Nachricht ist angekommen.', 'Message received.')}</h3>
+      <p>{t('Danke! Ich melde mich innerhalb von 24 Stunden, meist schneller, mit einer ehrlichen ersten Einschätzung und einem Terminvorschlag für ein kurzes Gespräch.', 'Thanks! I will get back to you within 24 hours, usually sooner, with an honest first assessment and a suggestion for a short call.')}</p>
+      <button class="btn" type="button">{t('Weitere Nachricht senden', 'Send another message')}</button>
     </div>
   </div>
 </section>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // CTA Animation on Scroll
-    const ctaSection = document.getElementById('contact');
-    const ctaContent = document.querySelector('.cta-content');
-    const ctaObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          ctaContent?.classList.add('cta-animate');
-          ctaObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    if (ctaSection) ctaObserver.observe(ctaSection);
-
-    // AJAX form submit: keep the visitor on the page and confirm inline
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
-    const statusEl = document.getElementById('contact-status');
-    const successEl = document.getElementById('contact-success');
-    const againBtn = document.getElementById('contact-again');
-    if (form && submitBtn && statusEl && successEl && !form.dataset.ajaxBound) {
-      form.dataset.ajaxBound = 'true';
-      const getStrings = () => {
-        const lang = document.documentElement.lang === 'en' ? 'en' : 'de';
-        const dict = (window as any).__SITE_DATA__?.[lang]?.contact?.form ?? {};
-        return {
-          sending: dict.sending ?? (lang === 'en' ? 'Sending …' : 'Wird gesendet …'),
-          invalid: dict.invalid ?? (lang === 'en' ? 'Please fill in name, a valid email, and your message.' : 'Bitte Name, eine gültige E-Mail-Adresse und deine Nachricht ausfüllen.'),
-          error: dict.error ?? (lang === 'en' ? "That didn't work. Please email me directly at nikolas.maerker@gmail.com." : 'Das hat leider nicht geklappt. Schreib mir bitte direkt an nikolas.maerker@gmail.com.'),
-        };
-      };
-      const showStatus = (text: string, kind: 'error') => {
-        statusEl.textContent = text;
-        statusEl.className = kind === 'error'
-          ? 'text-sm sm:text-base rounded-xl border px-4 py-3 border-red-500/40 bg-red-500/10 text-red-200'
-          : '';
-      };
-
-      // Mark fields only after the visitor has interacted, not on page load
-      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field[required]').forEach(field => {
-        field.addEventListener('blur', () => field.classList.add('touched'));
-      });
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const strings = getStrings();
-
-        if (!form.checkValidity()) {
-          form.querySelectorAll('.field[required]').forEach(f => f.classList.add('touched'));
-          showStatus(strings.invalid, 'error');
-          (form.querySelector(':invalid') as HTMLElement | null)?.focus();
-          return;
-        }
-
-        const submitLabel = submitBtn.querySelector('span');
-        const originalLabel = submitLabel?.textContent;
-        submitBtn.disabled = true;
-        if (submitLabel) submitLabel.textContent = strings.sending;
-        statusEl.classList.add('hidden');
-        try {
-          const response = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' },
-          });
-          if (!response.ok) throw new Error('Formspree error');
-          form.reset();
-          form.querySelectorAll('.touched').forEach(f => f.classList.remove('touched'));
-          form.classList.add('hidden');
-          successEl.classList.remove('hidden');
-          successEl.focus({ preventScroll: true });
-        } catch (err) {
-          showStatus(strings.error, 'error');
-        } finally {
-          submitBtn.disabled = false;
-          if (submitLabel && originalLabel) submitLabel.textContent = originalLabel;
-        }
-      });
-
-      againBtn?.addEventListener('click', () => {
-        successEl.classList.add('hidden');
-        form.classList.remove('hidden');
-        (form.querySelector('#cf-name') as HTMLElement | null)?.focus();
-      });
-    }
-
-    // If reduced motion, show content immediately
-    if (prefersReducedMotion && ctaContent) {
-      ctaContent.classList.add('cta-animate');
-    }
-  });
-</script>
-
-<style>
-  /* Inherits .card for the surface, but a form should not lift on hover */
-  .contact-card:hover {
-    transform: none;
-    border-color: var(--border);
-  }
-
-  .cta-content {
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .cta-content.cta-animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>

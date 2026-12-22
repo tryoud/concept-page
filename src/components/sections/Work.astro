@@ -1,157 +1,37 @@
 ---
-interface Props {
-  lang?: string;
-}
-const { lang = 'de' } = Astro.props;
-const isEn = lang === 'en';
+import { pick, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
 
+/* Screenshots: public/work/<key>-800.webp and <key>-1600.webp */
 const projects = [
-  {
-    key: 'tum',
-    name: 'TUM Management Alumni',
-    href: 'https://tum-management-alumni.de/',
-    tags: ['WordPress', 'Relaunch'],
-    tagsEn: ['WordPress', 'Relaunch'],
-    de: 'Relaunch der Alumni-Plattform der TUM School of Management - neue Informationsarchitektur und ein zeitgemäßer Auftritt.',
-    en: 'Relaunch of the TUM School of Management alumni platform - new information architecture and a contemporary look.',
-    alt: 'TUM Management Alumni Screenshot',
-    wide: true,
-  },
-  {
-    key: 'hnopraxis',
-    name: 'HNO-Praxis Frankfurt',
-    href: 'https://hno-praxis-baur-pfisterer.de/',
-    tags: ['Astro', 'Relaunch'],
-    tagsEn: ['Astro', 'Relaunch'],
-    de: 'Relaunch einer Facharztpraxis - eigener Bereich je Ärztin, Online-Termine über Doctolib und Ladezeit von 7 auf 2 Sekunden.',
-    en: 'Relaunch of a specialist practice - a section per doctor, online booking via Doctolib and load time down from 7 to 2 seconds.',
-    alt: 'HNO-Praxis Frankfurt Screenshot',
-    wide: true,
-  },
-  {
-    key: 'focuspartner',
-    name: 'Focus Partner',
-    href: 'https://focuspartner.app/',
-    tags: ['Astro', 'Produktseite'],
-    tagsEn: ['Astro', 'Product page'],
-    de: 'Konzept, Design und Entwicklung einer Produktseite - statisch mit Astro gebaut und weltweit per CDN ausgeliefert.',
-    en: 'Concept, design, and development of a product page - statically built with Astro, delivered worldwide via CDN.',
-    alt: 'Focus Partner Screenshot',
-    wide: false,
-  },
-  {
-    key: 'examdraft',
-    name: 'ExamDraft',
-    href: 'https://examdraft.com/',
-    tags: ['Astro', 'SaaS'],
-    tagsEn: ['Astro', 'SaaS'],
-    de: 'Landingpage für eine KI-Lernplattform - vom ersten Entwurf bis zum Launch, auf Anmeldungen optimiert.',
-    en: 'Landing page for an AI learning platform - from first draft to launch, optimized for sign-ups.',
-    alt: 'ExamDraft Screenshot',
-    wide: false,
-  },
-  {
-    key: 'cantero',
-    name: 'Cantero Consulting',
-    href: 'https://www.cantero-consulting.de/',
-    tags: ['Astro', 'Beratung'],
-    tagsEn: ['Astro', 'Consulting'],
-    de: 'Beratungswebsite mit klarer Conversion-Führung - Positionierung, Text und Umsetzung aus einer Hand.',
-    en: 'Consulting website with clear conversion guidance - positioning, copy, and build from one source.',
-    alt: 'Cantero Consulting Screenshot',
-    wide: false,
-  },
-  {
-    key: 'wiro',
-    name: 'WIRO e.V.',
-    href: 'https://www.wiro-alumni.de/',
-    tags: ['WordPress', 'Relaunch'],
-    tagsEn: ['WordPress', 'Relaunch'],
-    de: 'Relaunch des Alumni-Netzwerks - klare Struktur, moderner Auftritt und einfache Pflege für den Verein.',
-    en: 'Relaunch of the alumni network - clear structure, modern look, and easy maintenance for the association.',
-    alt: 'WIRO Alumni Screenshot',
-    wide: false,
-  },
+  { key: 'tum', name: 'TUM Management Alumni', href: 'https://tum-management-alumni.de/', vw: 55, text: t('Relaunch der Alumni-Plattform der TUM School of Management mit neuer Informationsarchitektur.', 'Relaunch of the TUM School of Management alumni platform with a new information architecture.') },
+  { key: 'cantero', name: 'Cantero Consulting', href: 'https://www.cantero-consulting.de/', vw: 38, text: t('Beratungswebsite: Positionierung, Text und Umsetzung aus einer Hand.', 'Consulting website: positioning, copy and build from one source.') },
+  { key: 'examdraft', name: 'ExamDraft', href: 'https://examdraft.com/', vw: 30, text: t('Landingpage für eine KI-Lernplattform.', 'Landing page for an AI learning platform.') },
+  { key: 'focuspartner', name: 'Focus Partner', href: 'https://focuspartner.app/', vw: 30, text: t('Konzept, Design und Entwicklung einer Produktseite.', 'Concept, design and development of a product page.') },
+  { key: 'wiro', name: 'WIRO e.V.', href: 'https://www.wiro-alumni.de/', vw: 30, text: t('Relaunch des Alumni-Netzwerks, das der Verein jetzt selbst pflegt.', 'Relaunch of the alumni network, now maintained by the association itself.') },
 ];
+const set = (key: string) => `/work/${key}-800.webp 800w, /work/${key}-1600.webp 1600w`;
 ---
 
-<section id="work" class="section w-full bg-[#0b0c0e] relative z-40 border-t border-white/10">
-  <div class="shell">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal-on-scroll">
-      <div class="max-w-xl">
-        <span class="eyebrow mb-3" data-i18n="work.eyebrow">{isEn ? 'Selected work' : 'Referenzen'}</span>
-        <h2 class="text-3xl md:text-5xl text-white leading-[1.1]" data-i18n="work.heading">
-          {isEn ? 'Live and in use.' : 'Live und im Einsatz.'}
-        </h2>
-      </div>
-      <p class="text-zinc-400 max-w-sm leading-relaxed" data-i18n="work.subline">
-        {isEn ? 'Every site below is online right now - click through and judge for yourself.' : 'Jede Seite hier unten ist gerade online - klick dich durch und urteile selbst.'}
-      </p>
+<section class="sec work" id="work">
+  <h2>{t('Gerade online.', 'Live right now.')}</h2>
+  <a class="feat" href="https://hno-praxis-baur-pfisterer.de/" target="_blank" rel="noopener">
+    <div class="mos"><img src="/work/hnopraxis-800.webp" srcset={set('hnopraxis')} sizes="(max-width:900px) 92vw, 60vw" width="1600" height="1000" loading="lazy" alt="" /></div>
+    <div>
+      <h3>{t('HNO-Praxis Frankfurt', 'ENT practice, Frankfurt')}</h3>
+      <p>{t('Relaunch einer Facharztpraxis mit eigenem Bereich je Ärztin und Online-Terminen über Doctolib.', 'Relaunch of a specialist practice with a section per doctor and online booking via Doctolib.')}</p>
+      <p>{t('Hauptinhalt sichtbar nach 2,0 statt 7,1 Sekunden.', 'Main content visible after 2.0 instead of 7.1 seconds.')}</p>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {projects.map((p, i) => (
-        <a
-          href={p.href}
-          target="_blank"
-          rel="noopener"
-          class={`group relative block overflow-hidden rounded-2xl border border-white/10 bg-[#0f1114] transition-all duration-500 hover:border-cyan-500/40 reveal-on-scroll ${p.wide ? 'md:col-span-2' : ''}`}
-          style={`--reveal-delay: ${Math.min(i, 3) * 70}ms`}
-        >
-          <div class={`relative overflow-hidden bg-[#15181d] ${p.wide ? 'aspect-[16/10] md:aspect-[21/9]' : 'aspect-[16/10]'}`}>
-            <!-- Screenshots live in public/work (1440x900 viewport, captured at 2x) so the
-                 cards no longer depend on a third-party render that can come back blank -->
-            <img
-              src={`/work/${p.key}-800.webp`}
-              srcset={`/work/${p.key}-800.webp 800w, /work/${p.key}-1600.webp 1600w`}
-              sizes={p.wide ? '(min-width: 1216px) 1136px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-              width="1600"
-              height="1000"
-              alt={p.alt}
-              class="w-full h-full object-cover object-top opacity-85 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-[1.02]"
-              loading="lazy"
-              decoding="async"
-            />
-
-            <!-- Solid under the caption, clear over the screenshot: a flat 55% scrim
-                 across the whole card washed the shots out into empty boxes, while a
-                 soft one let the site's own headline bleed through the caption.
-                 Only from md up, where the caption actually sits on the image. -->
-            <div
-              class="hidden md:block absolute inset-0 pointer-events-none"
-              style="background: linear-gradient(to top, #08090b 0%, #08090b 26%, rgba(8,9,11,0.78) 44%, rgba(8,9,11,0.15) 70%, rgba(8,9,11,0) 100%);"
-            ></div>
-          </div>
-
-          <!-- Below the image on phones: overlaid, the caption was taller than the
-               card and spilled over the screenshot. -->
-          <div class="relative bg-[#0f1114] p-6 md:bg-transparent md:absolute md:bottom-0 md:left-0 md:right-0 md:p-7">
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              {(isEn ? p.tagsEn : p.tags).map(t => (
-                <span class="px-2.5 py-1 text-[0.7rem] font-medium rounded-md bg-white/8 border border-white/10 text-zinc-300 backdrop-blur-sm">{t}</span>
-              ))}
-            </div>
-            <div class="flex items-end justify-between gap-4">
-              <div>
-                <h3 class={`font-semibold text-white mb-1.5 ${p.wide ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>{p.name}</h3>
-                <p class="text-zinc-400 text-sm max-w-xl leading-relaxed" data-i18n={`work.items.${p.key}`}>{isEn ? p.en : p.de}</p>
-              </div>
-              <span class="shrink-0 hidden sm:flex w-10 h-10 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:border-white" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    <!-- The section that does the most convincing previously ended without a next step -->
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 reveal-on-scroll">
-      <p class="text-zinc-300" data-i18n="work.ctaText">{isEn ? 'Your company as the next reference?' : 'Dein Unternehmen als nächste Referenz?'}</p>
-      <a href="#contact" class="group btn btn-secondary text-sm w-full sm:w-auto">
-        <span data-i18n="work.cta">{isEn ? 'Discuss your project' : 'Projekt besprechen'}</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+  </a>
+  <div class="grid">
+    {projects.map((p) => (
+      <a href={p.href} target="_blank" rel="noopener">
+        <div class="mos"><img src={`/work/${p.key}-800.webp`} srcset={set(p.key)} sizes={`(max-width:900px) 92vw, ${p.vw}vw`} width="1600" height="1000" loading="lazy" alt="" /></div>
+        <h3>{p.name}</h3>
+        <p>{p.text}</p>
       </a>
-    </div>
+    ))}
   </div>
 </section>

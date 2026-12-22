@@ -1,0 +1,23 @@
+---
+import { pick, type Lang } from '../i18n';
+import site from '../../content/site.json';
+import Legal from './Legal.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const legal = site[lang].legal.privacy;
+---
+
+<Legal {lang} path="/privacy" title={legal.title}>
+  <p>{legal.intro}</p>
+  <h2>{t('Datenerhebung', 'Data Collection')}</h2>
+  <p>{t('Diese Website verwendet ein Formular zur Kontaktaufnahme. Die von dir eingegebenen Daten (Name, E-Mail, Nachricht sowie, falls angegeben, die gewünschte Leistung) werden über Formspree übermittelt und zum Zweck der Beantwortung deiner Anfrage gespeichert. Es werden keine Tracking-Cookies oder Analyse-Tools verwendet.', 'This website uses a form for contacting me. The data you enter (name, email, message and, if provided, the requested service) is transmitted via Formspree and stored for the purpose of responding to your inquiry. No tracking cookies or analytics tools are used.')}</p>
+  <h2>{t('Sprachauswahl', 'Language Choice')}</h2>
+  <p>{t('Wenn du die Sprache umstellst, merkt sich dein Browser diese Auswahl lokal auf deinem Gerät. Beim Wechsel werden außerdem deine Formulareingaben kurz im Browser zwischengespeichert, damit sie nicht verloren gehen. Beides wird nicht an mich übertragen.', 'When you switch the language, your browser remembers that choice locally on your device. During the switch it also briefly keeps what you typed into the form so it is not lost. Neither is transmitted to me.')}</p>
+  <h2>{t('Schriftarten und Bilder', 'Fonts and Images')}</h2>
+  <p>{t('Alle Schriftarten und Bilder dieser Website werden direkt von dieser Website ausgeliefert. Beim Aufruf einer Seite werden keine Daten an Google oder andere Schrift- oder Bildanbieter übertragen.', 'All fonts and images on this website are served from this website itself. No data is sent to Google or any other font or image provider when you load a page.')}</p>
+  <h2>{t('Deine Rechte', 'Your Rights')}</h2>
+  <p>{t('Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten. Bitte kontaktiere mich bei Datenschutzanfragen.', 'You have the right to information, correction, deletion, and restriction of processing regarding your personal data. Please contact me for any data protection inquiries.')}</p>
+  <h2>{t('Kontakt', 'Contact')}</h2>
+  <p>{legal.contact}</p>
+</Legal>

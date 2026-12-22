@@ -1,0 +1,14 @@
+---
+/* Short version first, the full text opens on click. The English page shows a
+   translated excerpt and opens the client's original German wording. */
+import { pick, type Lang } from '../i18n';
+interface Props { lang: Lang; id: string; big?: boolean; review: { name: string; role: string; roleEn: string; short: string; shortEn: string; full: string } }
+const { lang, id, big = false, review: r } = Astro.props;
+const t = pick(lang);
+const more = t('Ganze Bewertung lesen', 'Read the original in German');
+---
+
+<figure>
+  <blockquote id={id} class:list={{ big }}><p data-short>{t(r.short, r.shortEn)}</p><p data-full lang="de" hidden>{r.full}</p></blockquote>
+  <button class="more" type="button" aria-expanded="false" aria-controls={id} aria-label={`${more}: ${r.name}`} data-more={more} data-less={t('Weniger anzeigen', 'Show translation')}>{more}</button><figcaption><b>{r.name}</b>{t(r.role, r.roleEn)}</figcaption>
+</figure>
